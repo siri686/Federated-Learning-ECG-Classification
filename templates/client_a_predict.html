@@ -1,0 +1,1254 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Federated ECG Classification</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords" content="ECG, ECG Classification, Federated Learning">
+    <meta name="description" content="Federated Learning based ECG Classification System">
+    <link href="{% static 'img/favicon.ico' %}" rel="icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&family=Red+Rose:wght@600;700&display=swap"
+        rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.4/font/bootstrap-icons.css">
+    <link href="{% static 'lib/animate/animate.min.css' %}" rel="stylesheet">
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Spinner Start -->
+    <div id="spinner"
+        class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+        <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;"></div>
+    </div>
+    <!-- Spinner End -->
+
+
+    <div class="container-fluid py-2 d-none d-lg-flex">
+        <div class="container">
+            <div class="d-flex justify-content-between">
+                <div>
+                    <small class="me-3"><i class="fa fa-heartbeat me-2"></i>ECG Classification</small>
+                    <small class="me-3"><i class="fa fa-shield-alt me-2"></i>Privacy-Preserving AI</small>
+                </div>
+                <div>
+                    <small class="me-3"><i class="fa fa-network-wired me-2"></i>Federated Learning</small>
+                    <small><i class="fa fa-brain me-2"></i>EfficientNetB0</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="container-fluid bg-primary text-white pt-4 pb-5 d-none d-lg-flex">
+        <div class="container pb-2">
+            <div class="d-flex align-items-center justify-content-between">
+                <div class="d-flex">
+                    <i class="bi bi-shield-lock fs-2"></i>
+                    <div class="ms-3">
+                        <h5 class="text-white mb-0">Privacy</h5>
+                        <span>Local ECG Data Protection</span>
+                    </div>
+                </div>
+                <a href="/" class="h1 text-white mb-0">
+                    <i class="fas fa-heartbeat me-2"></i>ECG <span class="text-dark">AI</span>
+                </a>
+                <div class="d-flex">
+                    <i class="bi bi-diagram-3 fs-2"></i>
+                    <div class="ms-3">
+                        <h5 class="text-white mb-0">Federated AI</h5>
+                        <span>EfficientNetB0 + FedAvg</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Navbar Start -->
+    <div class="container-fluid sticky-top">
+        <div class="container">
+            <nav class="navbar navbar-expand-lg navbar-light bg-white py-lg-0 px-lg-3">
+                <a href="/" class="navbar-brand d-lg-none">
+                    <h1 class="text-primary m-0">Lab<span class="text-dark">sky</span></h1>
+                </a>
+                <button type="button" class="navbar-toggler me-0" data-bs-toggle="collapse"
+                    data-bs-target="#navbarCollapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarCollapse">
+
+                    <div class="navbar-nav align-items-lg-center gap-lg-2">
+
+                        <a href="/client_a_home/" class="nav-item nav-link active px-3 py-2">
+
+                            <i class="fas fa-home me-2"></i>
+                            Home
+
+                        </a>
+
+
+                        <a href="/client_a_view_dataset/" class="nav-item nav-link px-3 py-2">
+
+                            <i class="fas fa-database me-2"></i>
+                            View Dataset
+
+                        </a>
+
+
+                        <a href="{% url 'client_a_train' %}" class="nav-item nav-link px-3 py-2">
+
+                            <i class="fas fa-brain me-2"></i>
+                            Train Model
+
+                        </a>
+
+
+                        <a href="/client_a_predict/" class="nav-item nav-link px-3 py-2">
+
+                            <i class="fas fa-heartbeat me-2"></i>
+                            Predict
+
+                        </a>
+
+
+                        <a href="{% url 'client_a_feedback' %}" class="nav-item nav-link px-3 py-2">
+
+                            <i class="fas fa-comments me-2"></i>
+                            Feedback
+
+                        </a>
+
+
+                        <a href="{% url 'logout' %}" class="nav-item nav-link px-3 py-2">
+
+                            <i class="fas fa-sign-out-alt me-2"></i>
+                            Logout
+
+                        </a>
+
+                    </div>
+
+                </div>
+            </nav>
+        </div>
+    </div>
+    <!-- Navbar End -->
+
+    <div class="container-fluid py-5">
+
+    <div class="container">
+
+
+        <!-- =====================================================
+             PAGE HEADER
+        ====================================================== -->
+
+        <div class="row align-items-center mb-5 wow fadeInUp"
+             data-wow-delay="0.1s">
+
+            <div class="col-lg-8">
+
+                <span class="text-primary fw-bold">
+
+                    <i class="fas fa-heartbeat me-2"></i>
+
+                    CLIENT A PREDICTION
+
+                </span>
+
+                <h1 class="display-5 fw-bold mt-2 mb-3">
+
+                    ECG Prediction
+
+                </h1>
+
+                <p class="text-muted fs-5 mb-0"
+                   style="max-width: 720px;">
+
+                    Upload an ECG image and classify it using
+                    the global federated learning model.
+
+                </p>
+
+            </div>
+
+
+            <!-- MODEL STATUS -->
+
+            <div class="col-lg-4 mt-4 mt-lg-0">
+
+                <div class="d-flex align-items-center
+                            justify-content-lg-end">
+
+                    <div class="d-flex align-items-center
+                                justify-content-center
+                                rounded-circle
+                                bg-light
+                                text-primary
+                                flex-shrink-0
+                                me-3"
+                         style="width:58px;height:58px;">
+
+                        <i class="fas fa-brain fa-lg"></i>
+
+                    </div>
+
+                    <div>
+
+                        <small class="text-muted d-block">
+
+                            Prediction Model
+
+                        </small>
+
+                        <span class="text-success fw-semibold">
+
+                            <i class="fas fa-circle me-1"
+                               style="font-size:8px;"></i>
+
+                            Global Model
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             ERROR
+        ====================================================== -->
+
+        {% if error %}
+
+        <div class="alert alert-danger
+                    d-flex align-items-start
+                    mb-5
+                    wow fadeInUp"
+             data-wow-delay="0.2s">
+
+            <i class="fas fa-exclamation-circle
+                      fa-lg
+                      me-3
+                      mt-1"></i>
+
+            <div>
+
+                <strong>
+                    Prediction Error
+                </strong>
+
+                <p class="mb-0 mt-1">
+
+                    {{ error }}
+
+                </p>
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- =====================================================
+             MODEL INFORMATION + UPLOAD
+        ====================================================== -->
+
+        <div class="row g-4 mb-5">
+
+
+            <!-- =================================================
+                 MODEL INFORMATION
+            ================================================== -->
+
+            <div class="col-lg-6 wow fadeInUp"
+                 data-wow-delay="0.2s">
+
+                <div class="border rounded p-4 h-100">
+
+
+                    <div class="d-flex align-items-center mb-4">
+
+                        <div class="d-flex align-items-center
+                                    justify-content-center
+                                    bg-light
+                                    text-primary
+                                    rounded-3
+                                    flex-shrink-0"
+                             style="width:52px;height:52px;">
+
+                            <i class="fas fa-microchip fa-lg"></i>
+
+                        </div>
+
+                        <div class="ms-3">
+
+                            <h4 class="mb-1">
+
+                                Prediction Model
+
+                            </h4>
+
+                            <small class="text-muted">
+
+                                Global federated learning configuration
+
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="table-responsive">
+
+                        <table class="table align-middle mb-0">
+
+                            <tbody>
+
+                                <tr>
+
+                                    <th class="text-muted fw-normal">
+
+                                        Learning Approach
+
+                                    </th>
+
+                                    <td class="text-end fw-semibold">
+
+                                        Federated Learning
+
+                                    </td>
+
+                                </tr>
+
+
+                                <tr>
+
+                                    <th class="text-muted fw-normal">
+
+                                        Algorithm
+
+                                    </th>
+
+                                    <td class="text-end fw-semibold">
+
+                                        Federated Averaging (FedAvg)
+
+                                    </td>
+
+                                </tr>
+
+
+                                <tr>
+
+                                    <th class="text-muted fw-normal">
+
+                                        Deep Learning Model
+
+                                    </th>
+
+                                    <td class="text-end fw-semibold">
+
+                                        EfficientNetB0
+
+                                    </td>
+
+                                </tr>
+
+
+                                <tr>
+
+                                    <th class="text-muted fw-normal">
+
+                                        Classes
+
+                                    </th>
+
+                                    <td class="text-end fw-semibold">
+
+                                        Abnormal, Normal
+
+                                    </td>
+
+                                </tr>
+
+
+                                <tr>
+
+                                    <th class="text-muted fw-normal">
+
+                                        Model Source
+
+                                    </th>
+
+                                    <td class="text-end fw-semibold">
+
+                                        Global Federated Model
+
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 UPLOAD ECG
+            ================================================== -->
+
+            <div class="col-lg-6 wow fadeInUp"
+                 data-wow-delay="0.3s">
+
+                <div class="bg-light rounded p-4 p-lg-5 h-100">
+
+
+                    <div class="text-center mb-4">
+
+                        <div class="d-flex align-items-center
+                                    justify-content-center
+                                    bg-white
+                                    text-primary
+                                    rounded-circle
+                                    shadow-sm
+                                    mx-auto mb-3"
+                             style="width:65px;height:65px;">
+
+                            <i class="fas fa-file-medical fa-2x"></i>
+
+                        </div>
+
+                        <h4 class="mb-2">
+
+                            Upload ECG Image
+
+                        </h4>
+
+                        <p class="text-muted mb-0">
+
+                            Select an ECG image for classification
+
+                        </p>
+
+                    </div>
+
+
+                    <form
+                        method="POST"
+                        enctype="multipart/form-data"
+                    >
+
+                        {% csrf_token %}
+
+
+                        <div class="mb-4">
+
+                            <label class="form-label fw-semibold">
+
+                                <i class="fas fa-image
+                                          text-primary
+                                          me-2"></i>
+
+                                Select ECG Image
+
+                            </label>
+
+                            <input
+                                type="file"
+                                name="ecg_image"
+                                accept=".png,.jpg,.jpeg,.bmp,.tif,.tiff"
+                                class="form-control"
+                                required
+                            >
+
+                            <small class="text-muted">
+
+                                Supported formats:
+                                PNG, JPG, JPEG, BMP, TIF, TIFF
+
+                            </small>
+
+                        </div>
+
+
+                        <button
+                            type="submit"
+                            class="btn btn-primary w-100 py-3"
+                        >
+
+                            <i class="fas fa-heartbeat me-2"></i>
+
+                            Predict ECG
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        {% if prediction %}
+
+
+        <!-- =====================================================
+             PREDICTION RESULT
+        ====================================================== -->
+
+        <div class="border rounded p-4 mb-5 wow fadeInUp"
+             data-wow-delay="0.2s">
+
+
+            <div class="d-flex align-items-center mb-4">
+
+                <div class="d-flex align-items-center
+                            justify-content-center
+                            bg-light
+                            text-primary
+                            rounded-3
+                            flex-shrink-0"
+                     style="width:52px;height:52px;">
+
+                    <i class="fas fa-chart-line fa-lg"></i>
+
+                </div>
+
+                <div class="ms-3">
+
+                    <h4 class="mb-1">
+
+                        Prediction Result
+
+                    </h4>
+
+                    <small class="text-muted">
+
+                        Classification generated by the global model
+
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <div class="row g-4">
+
+
+                <!-- =================================================
+                     UPLOADED ECG
+                ================================================== -->
+
+                {% if image_url %}
+
+                <div class="col-lg-7">
+
+                    <div class="bg-light rounded p-3 h-100">
+
+                        <div class="d-flex align-items-center mb-3">
+
+                            <i class="fas fa-image
+                                      text-primary
+                                      me-2"></i>
+
+                            <h5 class="mb-0">
+
+                                Uploaded ECG
+
+                            </h5>
+
+                        </div>
+
+
+                        <div class="border rounded
+                                    bg-white
+                                    overflow-hidden
+                                    text-center
+                                    p-3">
+
+                            <img
+                                src="{{ image_url }}"
+                                alt="Uploaded ECG"
+                                class="img-fluid"
+                                style="max-height:500px;
+                                       object-fit:contain;"
+                            >
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                {% endif %}
+
+
+                <!-- =================================================
+                     RESULT DETAILS
+                ================================================== -->
+
+                <div class="{% if image_url %}col-lg-5{% else %}col-lg-12{% endif %}">
+
+                    <div class="h-100">
+
+
+                        <div class="table-responsive">
+
+                            <table class="table align-middle mb-0">
+
+                                <tbody>
+
+                                    <tr>
+
+                                        <th class="text-muted fw-normal">
+
+                                            Prediction
+
+                                        </th>
+
+                                        <td class="text-end">
+
+                                            {% if prediction == "Abnormal" %}
+
+                                            <span class="badge bg-danger px-3 py-2">
+
+                                                <i class="fas fa-heartbeat me-1"></i>
+
+                                                {{ prediction }}
+
+                                            </span>
+
+                                            {% else %}
+
+                                            <span class="badge bg-success px-3 py-2">
+
+                                                <i class="fas fa-check-circle me-1"></i>
+
+                                                {{ prediction }}
+
+                                            </span>
+
+                                            {% endif %}
+
+                                        </td>
+
+                                    </tr>
+
+
+                                    <tr>
+
+                                        <th class="text-muted fw-normal">
+
+                                            Prediction Confidence
+
+                                        </th>
+
+                                        <td class="text-end fw-semibold">
+
+                                            {{ probability|floatformat:4 }}
+
+                                        </td>
+
+                                    </tr>
+
+
+                                    <tr>
+
+                                        <th class="text-muted fw-normal">
+
+                                            Confidence Percentage
+
+                                        </th>
+
+                                        <td class="text-end fw-semibold">
+
+                                            {{ probability|floatformat:2 }}
+
+                                        </td>
+
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+
+                        <div class="mt-4">
+
+                            {% if prediction == "Abnormal" %}
+
+                            <div class="alert alert-danger
+                                        d-flex align-items-start
+                                        mb-0">
+
+                                <i class="fas fa-exclamation-triangle
+                                          fa-lg
+                                          me-3
+                                          mt-1"></i>
+
+                                <div>
+
+                                    <strong>
+
+                                        Abnormal ECG Detected
+
+                                    </strong>
+
+                                    <p class="mb-0 mt-1">
+
+                                        The global federated model
+                                        classified this ECG image
+                                        as Abnormal.
+
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                            {% else %}
+
+                            <div class="alert alert-success
+                                        d-flex align-items-start
+                                        mb-0">
+
+                                <i class="fas fa-check-circle
+                                          fa-lg
+                                          me-3
+                                          mt-1"></i>
+
+                                <div>
+
+                                    <strong>
+
+                                        Normal ECG Detected
+
+                                    </strong>
+
+                                    <p class="mb-0 mt-1">
+
+                                        The global federated model
+                                        classified this ECG image
+                                        as Normal.
+
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             CLASS PROBABILITIES
+        ====================================================== -->
+
+        <div class="border rounded p-4 mb-5 wow fadeInUp"
+             data-wow-delay="0.3s">
+
+
+            <div class="d-flex align-items-center mb-4">
+
+                <div class="d-flex align-items-center
+                            justify-content-center
+                            bg-light
+                            text-primary
+                            rounded-3
+                            flex-shrink-0"
+                     style="width:52px;height:52px;">
+
+                    <i class="fas fa-percentage fa-lg"></i>
+
+                </div>
+
+                <div class="ms-3">
+
+                    <h4 class="mb-1">
+
+                        Class Probabilities
+
+                    </h4>
+
+                    <small class="text-muted">
+
+                        Probability assigned to each ECG class
+
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <div class="row g-4">
+
+
+                <!-- ABNORMAL -->
+
+                <div class="col-md-6">
+
+                    <div class="bg-light rounded p-4">
+
+                        <div class="d-flex
+                                    align-items-center
+                                    justify-content-between
+                                    mb-3">
+
+                            <div>
+
+                                <h6 class="mb-1 text-danger">
+
+                                    <i class="fas fa-heartbeat me-2"></i>
+
+                                    Abnormal
+
+                                </h6>
+
+                                <small class="text-muted">
+
+                                    Abnormal ECG probability
+
+                                </small>
+
+                            </div>
+
+                            <h4 class="mb-0 fw-bold">
+
+                                {{ abnormal_probability|floatformat:4 }}
+
+                            </h4>
+
+                        </div>
+
+
+                        <div class="progress"
+                             style="height:8px;">
+
+                            <div
+                                class="progress-bar bg-danger"
+                                role="progressbar"
+                                style="width: {{ abnormal_probability|floatformat:0 }}%;"
+                            ></div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- NORMAL -->
+
+                <div class="col-md-6">
+
+                    <div class="bg-light rounded p-4">
+
+                        <div class="d-flex
+                                    align-items-center
+                                    justify-content-between
+                                    mb-3">
+
+                            <div>
+
+                                <h6 class="mb-1 text-success">
+
+                                    <i class="fas fa-check-circle me-2"></i>
+
+                                    Normal
+
+                                </h6>
+
+                                <small class="text-muted">
+
+                                    Normal ECG probability
+
+                                </small>
+
+                            </div>
+
+                            <h4 class="mb-0 fw-bold">
+
+                                {{ normal_probability|floatformat:4 }}
+
+                            </h4>
+
+                        </div>
+
+
+                        <div class="progress"
+                             style="height:8px;">
+
+                            <div
+                                class="progress-bar bg-success"
+                                role="progressbar"
+                                style="width: {{ normal_probability|floatformat:0 }}%;"
+                            ></div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             RESULT INTERPRETATION
+        ====================================================== -->
+
+        <div class="row g-4 mb-5 wow fadeInUp"
+             data-wow-delay="0.4s">
+
+
+            <div class="col-lg-8">
+
+                <div class="border rounded p-4 h-100">
+
+                    <div class="d-flex align-items-center mb-4">
+
+                        <div class="d-flex align-items-center
+                                    justify-content-center
+                                    bg-light
+                                    text-primary
+                                    rounded-3
+                                    flex-shrink-0"
+                             style="width:52px;height:52px;">
+
+                            <i class="fas fa-stethoscope fa-lg"></i>
+
+                        </div>
+
+                        <div class="ms-3">
+
+                            <h4 class="mb-1">
+
+                                Result Interpretation
+
+                            </h4>
+
+                            <small class="text-muted">
+
+                                Model prediction summary
+
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    {% if prediction == "Abnormal" %}
+
+                    <div class="alert alert-danger
+                                d-flex align-items-start">
+
+                        <i class="fas fa-heartbeat
+                                  fa-lg
+                                  me-3
+                                  mt-1"></i>
+
+                        <div>
+
+                            The global federated model classified
+                            this ECG image as
+                            <strong>Abnormal</strong>.
+
+                        </div>
+
+                    </div>
+
+                    {% else %}
+
+                    <div class="alert alert-success
+                                d-flex align-items-start">
+
+                        <i class="fas fa-check-circle
+                                  fa-lg
+                                  me-3
+                                  mt-1"></i>
+
+                        <div>
+
+                            The global federated model classified
+                            this ECG image as
+                            <strong>Normal</strong>.
+
+                        </div>
+
+                    </div>
+
+                    {% endif %}
+
+
+                    <p class="text-muted mb-0">
+
+                        This prediction is generated using the
+                        globally aggregated EfficientNetB0 model
+                        produced through Federated Averaging.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 FEDERATED MODEL INFO
+            ================================================== -->
+
+            <div class="col-lg-4">
+
+                <div class="bg-primary rounded p-4 p-lg-5
+                            text-white h-100">
+
+                    <div class="text-center">
+
+                        <div class="d-flex align-items-center
+                                    justify-content-center
+                                    bg-white
+                                    text-primary
+                                    rounded-circle
+                                    mx-auto mb-4"
+                             style="width:65px;height:65px;">
+
+                            <i class="fas fa-network-wired fa-lg"></i>
+
+                        </div>
+
+                        <small class="text-white-50">
+
+                            MODEL SOURCE
+
+                        </small>
+
+                        <h4 class="text-white mt-1 mb-4">
+
+                            Global Federated Model
+
+                        </h4>
+
+
+                        <div class="d-flex
+                                    align-items-center
+                                    justify-content-center
+                                    mb-3">
+
+                            <i class="fas fa-brain me-2"></i>
+
+                            <span>
+
+                                EfficientNetB0
+
+                            </span>
+
+                        </div>
+
+
+                        <div class="d-flex
+                                    align-items-center
+                                    justify-content-center">
+
+                            <i class="fas fa-project-diagram me-2"></i>
+
+                            <span>
+
+                                FedAvg
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        {% endif %}
+
+
+        <!-- =====================================================
+             FOOTER NOTE
+        ====================================================== -->
+
+        <div class="text-center text-muted py-3">
+
+            <small>
+
+                <i class="fas fa-shield-alt me-1"></i>
+
+                ECG prediction is performed using the
+                global federated learning model.
+
+            </small>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+<!-- footer start-->
+    <div class="container-fluid footer position-relative bg-dark text-white-50 py-5 wow fadeIn" data-wow-delay="0.1s">
+        <div class="container">
+            <div class="row g-5 py-5">
+                <div class="col-lg-5 pe-lg-5">
+                    <a href="/" class="navbar-brand">
+                        <h1 class="h1 text-primary mb-3">
+                            ECG<span class="text-white">Fed</span>
+                        </h1>
+                    </a>
+                    <p class="fs-5 mb-4">A privacy-preserving ECG classification platform powered by Deep Learning and
+                        Federated Learning.</p>
+
+                    <p>
+                        <i class="fa fa-heartbeat me-2"></i>
+                        ECG Classification
+                    </p>
+                    <p>
+                        <i class="fa fa-brain me-2"></i>
+                        EfficientNetB0 Deep Learning
+                    </p>
+                    <p>
+                        <i class="fa fa-network-wired me-2"></i>
+                        Federated Averaging
+                    </p>
+
+                    <div class="d-flex mt-4">
+                        <span class="btn btn-lg-square btn-primary me-2">
+                            <i class="fas fa-heartbeat"></i>
+                        </span>
+                        <span class="btn btn-lg-square btn-primary me-2">
+                            <i class="fas fa-shield-alt"></i>
+                        </span>
+                        <span class="btn btn-lg-square btn-primary me-2">
+                            <i class="fas fa-brain"></i>
+                        </span>
+                        <span class="btn btn-lg-square btn-primary">
+                            <i class="fas fa-network-wired"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="col-lg-7 ps-lg-5">
+                    <div class="row g-5">
+                        <div class="col-sm-6">
+                            <h4 class="text-light mb-4">System Access</h4>
+                            <a class="btn btn-link" href="/">Home</a>
+                            <a class="btn btn-link" href="/admin_login/">Admin Login</a>
+                            <a class="btn btn-link" href="/client_a_login/">Client A Login</a>
+                            <a class="btn btn-link" href="/client_b_login/">Client B Login</a>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <h4 class="text-light mb-4">Core Technology</h4>
+                            <span class="btn btn-link">ECG Classification</span>
+                            <span class="btn btn-link">EfficientNetB0</span>
+                            <span class="btn btn-link">Federated Learning</span>
+                            <span class="btn btn-link">FedAvg Aggregation</span>
+                        </div>
+
+                        <div class="col-sm-12">
+                            <div class="bg-primary rounded p-4">
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-shield-alt fa-2x text-white me-3"></i>
+                                    <div>
+                                        <h5 class="text-white mb-1">Privacy-Preserving AI</h5>
+                                        <p class="text-white mb-0">Client training data remains local while model
+                                            knowledge is aggregated through Federated Averaging.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-top border-secondary pt-4">
+                <div class="row">
+                    <div class="col-md-6 text-center text-md-start">
+                        <p class="mb-0">&copy; 2026 Federated ECG Classification System. All Rights Reserved.</p>
+                    </div>
+                    <div class="col-md-6 text-center text-md-end">
+                        <p class="mb-0">Deep Learning &nbsp;|&nbsp; Federated Learning &nbsp;|&nbsp; ECG AI</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="container-fluid copyright bg-dark text-white-50 py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0">&copy; 2026 Federated ECG Classification System. All Rights Reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <p class="mb-0">Powered by Deep Learning &amp; Federated Learning</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square rounded-circle back-to-top"><i
+            class="bi bi-arrow-up"></i></a>
+
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'lib/wow/wow.min.js' %}"></script>
+    <script src="{% static 'lib/easing/easing.min.js' %}"></script>
+    <script src="{% static 'lib/waypoints/waypoints.min.js' %}"></script>
+    <script src="{% static 'lib/counterup/counterup.min.js' %}"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+
+</html>

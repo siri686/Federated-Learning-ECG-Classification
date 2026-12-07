@@ -1,0 +1,2 @@
+client,model,train_images,test_images,image_size,batch_size,epochs,learning_rate,accuracy,precision,sensitivity,specificity,f1_score,roc_auc,true_negative,false_positive,false_negative,true_positive
+client_A,EfficientNetB0,5790,1448,224,32,3,0.0001,0.8501381215469613,1.0,0.7002762430939227,1.0,0.8237205523964257,0.9999294130215806,724,0,217,507

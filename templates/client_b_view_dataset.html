@@ -1,0 +1,1474 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Federated ECG Classification</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords" content="ECG, ECG Classification, Federated Learning">
+    <meta name="description" content="Federated Learning based ECG Classification System">
+    <link href="{% static 'img/favicon.ico' %}" rel="icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&family=Red+Rose:wght@600;700&display=swap"
+        rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.4/font/bootstrap-icons.css">
+    <link href="{% static 'lib/animate/animate.min.css' %}" rel="stylesheet">
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Spinner Start -->
+    <div id="spinner"
+        class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+        <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;"></div>
+    </div>
+    <!-- Spinner End -->
+
+
+    <div class="container-fluid py-2 d-none d-lg-flex">
+        <div class="container">
+            <div class="d-flex justify-content-between">
+                <div>
+                    <small class="me-3"><i class="fa fa-heartbeat me-2"></i>ECG Classification</small>
+                    <small class="me-3"><i class="fa fa-shield-alt me-2"></i>Privacy-Preserving AI</small>
+                </div>
+                <div>
+                    <small class="me-3"><i class="fa fa-network-wired me-2"></i>Federated Learning</small>
+                    <small><i class="fa fa-brain me-2"></i>EfficientNetB0</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="container-fluid bg-primary text-white pt-4 pb-5 d-none d-lg-flex">
+        <div class="container pb-2">
+            <div class="d-flex align-items-center justify-content-between">
+                <div class="d-flex">
+                    <i class="bi bi-shield-lock fs-2"></i>
+                    <div class="ms-3">
+                        <h5 class="text-white mb-0">Privacy</h5>
+                        <span>Local ECG Data Protection</span>
+                    </div>
+                </div>
+                <a href="/" class="h1 text-white mb-0">
+                    <i class="fas fa-heartbeat me-2"></i>ECG <span class="text-dark">AI</span>
+                </a>
+                <div class="d-flex">
+                    <i class="bi bi-diagram-3 fs-2"></i>
+                    <div class="ms-3">
+                        <h5 class="text-white mb-0">Federated AI</h5>
+                        <span>EfficientNetB0 + FedAvg</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Navbar Start -->
+    <div class="container-fluid sticky-top">
+        <div class="container">
+            <nav class="navbar navbar-expand-lg navbar-light bg-white py-lg-0 px-lg-3">
+                <a href="/" class="navbar-brand d-lg-none">
+                    <h1 class="text-primary m-0">Lab<span class="text-dark">sky</span></h1>
+                </a>
+                <button type="button" class="navbar-toggler me-0" data-bs-toggle="collapse"
+                    data-bs-target="#navbarCollapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarCollapse">
+
+                    <div class="navbar-nav align-items-lg-center gap-lg-2">
+
+                        <a href="/client_b_home/" class="nav-item nav-link active px-3 py-2">
+
+                            <i class="fas fa-home me-2"></i>
+                            Home
+
+                        </a>
+
+
+                        <a href="/client_b_view_dataset/" class="nav-item nav-link px-3 py-2">
+
+                            <i class="fas fa-database me-2"></i>
+                            View Dataset
+
+                        </a>
+
+
+                        <a href="{% url 'client_b_train' %}" class="nav-item nav-link px-3 py-2">
+
+                            <i class="fas fa-brain me-2"></i>
+                            Train Model
+
+                        </a>
+
+
+                        <a href="/client_b_predict/" class="nav-item nav-link px-3 py-2">
+
+                            <i class="fas fa-heartbeat me-2"></i>
+                            Predict
+
+                        </a>
+
+
+                        <a href="{% url 'client_b_feedback' %}" class="nav-item nav-link px-3 py-2">
+
+                            <i class="fas fa-comments me-2"></i>
+                            Feedback
+
+                        </a>
+
+
+                        <a href="{% url 'logout' %}" class="nav-item nav-link px-3 py-2">
+
+                            <i class="fas fa-sign-out-alt me-2"></i>
+                            Logout
+
+                        </a>
+
+                    </div>
+
+                </div>
+            </nav>
+        </div>
+    </div>
+    <!-- Navbar End -->
+
+    <!-- =========================================================
+     CLIENT B DATASET PAGE
+========================================================= -->
+
+<div class="container-fluid py-5">
+
+    <div class="container">
+
+
+        <!-- =====================================================
+             HEADER
+        ====================================================== -->
+
+        <div class="d-flex align-items-center justify-content-between
+                    flex-wrap gap-3 mb-5 wow fadeInUp"
+             data-wow-delay="0.1s">
+
+            <div>
+
+                <span class="text-primary fw-semibold">
+
+                    <i class="fas fa-database me-2"></i>
+
+                    CLIENT B DATASET
+
+                </span>
+
+                <h1 class="display-6 fw-bold mt-2 mb-2">
+                    ECG Dataset Overview
+                </h1>
+
+                <p class="text-muted mb-0">
+                    Dataset statistics, distribution and ECG image preview
+                </p>
+
+            </div>
+
+
+            <div class="d-flex align-items-center">
+
+                <div class="d-flex align-items-center justify-content-center
+                            bg-light text-primary rounded-circle flex-shrink-0"
+                     style="width:58px;height:58px;">
+
+                    <i class="fas fa-hospital-user fa-lg"></i>
+
+                </div>
+
+                <div class="ms-3">
+
+                    <small class="text-muted d-block">
+                        Federated Client
+                    </small>
+
+                    <h5 class="mb-0">
+                        Client B
+                    </h5>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             SUMMARY CARDS
+        ====================================================== -->
+
+        <div class="row g-4 mb-5">
+
+
+            <!-- TOTAL -->
+
+            <div class="col-xl-2 col-md-4 col-sm-6 wow fadeInUp"
+                 data-wow-delay="0.1s">
+
+                <div class="border rounded p-4 h-100">
+
+                    <div class="d-flex align-items-center mb-3">
+
+                        <div class="d-flex align-items-center
+                                    justify-content-center
+                                    bg-light text-primary rounded-circle
+                                    flex-shrink-0"
+                             style="width:48px;height:48px;">
+
+                            <i class="fas fa-images"></i>
+
+                        </div>
+
+                    </div>
+
+                    <small class="text-muted">
+                        Total Images
+                    </small>
+
+                    <h3 class="mb-0 mt-1">
+                        {{ total_images }}
+                    </h3>
+
+                </div>
+
+            </div>
+
+
+            <!-- TRAIN -->
+
+            <div class="col-xl-2 col-md-4 col-sm-6 wow fadeInUp"
+                 data-wow-delay="0.2s">
+
+                <div class="border rounded p-4 h-100">
+
+                    <div class="d-flex align-items-center mb-3">
+
+                        <div class="d-flex align-items-center
+                                    justify-content-center
+                                    bg-light text-success rounded-circle
+                                    flex-shrink-0"
+                             style="width:48px;height:48px;">
+
+                            <i class="fas fa-brain"></i>
+
+                        </div>
+
+                    </div>
+
+                    <small class="text-muted">
+                        Training Images
+                    </small>
+
+                    <h3 class="mb-0 mt-1">
+                        {{ train_images }}
+                    </h3>
+
+                </div>
+
+            </div>
+
+
+            <!-- TEST -->
+
+            <div class="col-xl-2 col-md-4 col-sm-6 wow fadeInUp"
+                 data-wow-delay="0.3s">
+
+                <div class="border rounded p-4 h-100">
+
+                    <div class="d-flex align-items-center mb-3">
+
+                        <div class="d-flex align-items-center
+                                    justify-content-center
+                                    bg-light text-info rounded-circle
+                                    flex-shrink-0"
+                             style="width:48px;height:48px;">
+
+                            <i class="fas fa-vial"></i>
+
+                        </div>
+
+                    </div>
+
+                    <small class="text-muted">
+                        Testing Images
+                    </small>
+
+                    <h3 class="mb-0 mt-1">
+                        {{ test_images }}
+                    </h3>
+
+                </div>
+
+            </div>
+
+
+            <!-- ABNORMAL -->
+
+            <div class="col-xl-2 col-md-4 col-sm-6 wow fadeInUp"
+                 data-wow-delay="0.4s">
+
+                <div class="border rounded p-4 h-100">
+
+                    <div class="d-flex align-items-center mb-3">
+
+                        <div class="d-flex align-items-center
+                                    justify-content-center
+                                    bg-light text-danger rounded-circle
+                                    flex-shrink-0"
+                             style="width:48px;height:48px;">
+
+                            <i class="fas fa-heartbeat"></i>
+
+                        </div>
+
+                    </div>
+
+                    <small class="text-muted">
+                        Abnormal
+                    </small>
+
+                    <h3 class="mb-0 mt-1">
+                        {{ abnormal_images }}
+                    </h3>
+
+                </div>
+
+            </div>
+
+
+            <!-- NORMAL -->
+
+            <div class="col-xl-2 col-md-4 col-sm-6 wow fadeInUp"
+                 data-wow-delay="0.5s">
+
+                <div class="border rounded p-4 h-100">
+
+                    <div class="d-flex align-items-center mb-3">
+
+                        <div class="d-flex align-items-center
+                                    justify-content-center
+                                    bg-light text-success rounded-circle
+                                    flex-shrink-0"
+                             style="width:48px;height:48px;">
+
+                            <i class="fas fa-check-circle"></i>
+
+                        </div>
+
+                    </div>
+
+                    <small class="text-muted">
+                        Normal
+                    </small>
+
+                    <h3 class="mb-0 mt-1">
+                        {{ normal_images }}
+                    </h3>
+
+                </div>
+
+            </div>
+
+
+            <!-- SIZE -->
+
+            <div class="col-xl-2 col-md-4 col-sm-6 wow fadeInUp"
+                 data-wow-delay="0.6s">
+
+                <div class="border rounded p-4 h-100">
+
+                    <div class="d-flex align-items-center mb-3">
+
+                        <div class="d-flex align-items-center
+                                    justify-content-center
+                                    bg-light text-warning rounded-circle
+                                    flex-shrink-0"
+                             style="width:48px;height:48px;">
+
+                            <i class="fas fa-hdd"></i>
+
+                        </div>
+
+                    </div>
+
+                    <small class="text-muted">
+                        Dataset Size
+                    </small>
+
+                    <h3 class="mb-0 mt-1">
+                        {{ total_size_mb }}
+                        <small class="fs-6 text-muted">MB</small>
+                    </h3>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             DISTRIBUTION
+        ====================================================== -->
+
+        <div class="border rounded p-4 p-lg-5 mb-5 wow fadeInUp"
+             data-wow-delay="0.2s">
+
+            <div class="d-flex align-items-center mb-4">
+
+                <div class="d-flex align-items-center
+                            justify-content-center
+                            bg-light text-primary rounded-3 flex-shrink-0"
+                     style="width:52px;height:52px;">
+
+                    <i class="fas fa-chart-pie fa-lg"></i>
+
+                </div>
+
+                <div class="ms-3">
+
+                    <h4 class="mb-1">
+                        Client B Dataset Distribution
+                    </h4>
+
+                    <small class="text-muted">
+                        Class, split and file statistics
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <div class="row g-4">
+
+
+                <div class="col-lg-3 col-md-6">
+
+                    <div class="bg-light rounded p-4 h-100">
+
+                        <small class="text-muted d-block mb-2">
+                            Abnormal Percentage
+                        </small>
+
+                        <h4 class="mb-0">
+                            {{ abnormal_percentage }}%
+                        </h4>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-3 col-md-6">
+
+                    <div class="bg-light rounded p-4 h-100">
+
+                        <small class="text-muted d-block mb-2">
+                            Normal Percentage
+                        </small>
+
+                        <h4 class="mb-0">
+                            {{ normal_percentage }}%
+                        </h4>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-3 col-md-6">
+
+                    <div class="bg-light rounded p-4 h-100">
+
+                        <small class="text-muted d-block mb-2">
+                            Training Percentage
+                        </small>
+
+                        <h4 class="mb-0">
+                            {{ train_percentage }}%
+                        </h4>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-3 col-md-6">
+
+                    <div class="bg-light rounded p-4 h-100">
+
+                        <small class="text-muted d-block mb-2">
+                            Testing Percentage
+                        </small>
+
+                        <h4 class="mb-0">
+                            {{ test_percentage }}%
+                        </h4>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-3 col-md-6">
+
+                    <div class="bg-light rounded p-4 h-100">
+
+                        <small class="text-muted d-block mb-2">
+                            Most Common Format
+                        </small>
+
+                        <h5 class="mb-0">
+                            {{ most_common_format }}
+                        </h5>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-3 col-md-6">
+
+                    <div class="bg-light rounded p-4 h-100">
+
+                        <small class="text-muted d-block mb-2">
+                            Most Common Dimension
+                        </small>
+
+                        <h5 class="mb-0">
+                            {{ most_common_dimension }}
+                        </h5>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-3 col-md-6">
+
+                    <div class="bg-light rounded p-4 h-100">
+
+                        <small class="text-muted d-block mb-2">
+                            Duplicate Files
+                        </small>
+
+                        <h4 class="mb-0">
+                            {{ duplicate_count }}
+                        </h4>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-3 col-md-6">
+
+                    <div class="bg-light rounded p-4 h-100">
+
+                        <small class="text-muted d-block mb-2">
+                            Class Difference
+                        </small>
+
+                        <h4 class="mb-0">
+                            {{ imbalance_difference }}
+                        </h4>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             DATASET DETAILS
+        ====================================================== -->
+
+        <div class="border rounded p-4 p-lg-5 mb-5 wow fadeInUp"
+             data-wow-delay="0.2s">
+
+            <div class="d-flex align-items-center mb-4">
+
+                <div class="d-flex align-items-center
+                            justify-content-center
+                            bg-light text-primary rounded-3 flex-shrink-0"
+                     style="width:52px;height:52px;">
+
+                    <i class="fas fa-info-circle fa-lg"></i>
+
+                </div>
+
+                <div class="ms-3">
+
+                    <h4 class="mb-1">
+                        Client B Dataset Details
+                    </h4>
+
+                    <small class="text-muted">
+                        Dataset configuration summary
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle mb-0">
+
+                    <tbody>
+
+                        <tr>
+                            <th class="text-muted">Client</th>
+                            <td class="fw-semibold">{{ client }}</td>
+                        </tr>
+
+                        <tr>
+                            <th class="text-muted">Total Images</th>
+                            <td>{{ total_images }}</td>
+                        </tr>
+
+                        <tr>
+                            <th class="text-muted">Training Images</th>
+                            <td>
+                                {{ train_images }}
+                                <span class="text-muted">
+                                    ({{ train_percentage }}%)
+                                </span>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <th class="text-muted">Testing Images</th>
+                            <td>
+                                {{ test_images }}
+                                <span class="text-muted">
+                                    ({{ test_percentage }}%)
+                                </span>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <th class="text-muted">Abnormal Images</th>
+                            <td>
+                                {{ abnormal_images }}
+                                <span class="text-muted">
+                                    ({{ abnormal_percentage }}%)
+                                </span>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <th class="text-muted">Normal Images</th>
+                            <td>
+                                {{ normal_images }}
+                                <span class="text-muted">
+                                    ({{ normal_percentage }}%)
+                                </span>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <th class="text-muted">Dataset Size</th>
+                            <td>
+                                {{ total_size_mb }} MB
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <th class="text-muted">Dataset Size</th>
+                            <td>
+                                {{ total_size_gb }} GB
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             FORMAT + DIMENSION STATISTICS
+        ====================================================== -->
+
+        <div class="row g-4 mb-5">
+
+
+            <!-- IMAGE FORMATS -->
+
+            <div class="col-lg-6">
+
+                <div class="border rounded p-4 h-100">
+
+                    <div class="d-flex align-items-center mb-4">
+
+                        <div class="d-flex align-items-center
+                                    justify-content-center
+                                    bg-light text-primary rounded-3
+                                    flex-shrink-0"
+                             style="width:48px;height:48px;">
+
+                            <i class="fas fa-file-image"></i>
+
+                        </div>
+
+                        <div class="ms-3">
+
+                            <h5 class="mb-1">
+                                Image Format Statistics
+                            </h5>
+
+                            <small class="text-muted">
+                                File format distribution
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="table-responsive">
+
+                        <table class="table table-sm
+                                      table-hover align-middle mb-0">
+
+                            <thead class="table-light">
+
+                                <tr>
+
+                                    <th>Format</th>
+
+                                    <th>Images</th>
+
+                                    <th>Percentage</th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody>
+
+                                {% for format, count in formats.items %}
+
+                                <tr>
+
+                                    <td class="fw-semibold">
+                                        {{ format }}
+                                    </td>
+
+                                    <td>
+                                        {{ count }}
+                                    </td>
+
+                                    <td>
+                                        {% widthratio count total_images 100 %}%
+                                    </td>
+
+                                </tr>
+
+                                {% empty %}
+
+                                <tr>
+
+                                    <td colspan="3"
+                                        class="text-center text-muted py-4">
+
+                                        No image format information available.
+
+                                    </td>
+
+                                </tr>
+
+                                {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- DIMENSIONS -->
+
+            <div class="col-lg-6">
+
+                <div class="border rounded p-4 h-100">
+
+                    <div class="d-flex align-items-center mb-4">
+
+                        <div class="d-flex align-items-center
+                                    justify-content-center
+                                    bg-light text-primary rounded-3
+                                    flex-shrink-0"
+                             style="width:48px;height:48px;">
+
+                            <i class="fas fa-expand-arrows-alt"></i>
+
+                        </div>
+
+                        <div class="ms-3">
+
+                            <h5 class="mb-1">
+                                Image Dimension Statistics
+                            </h5>
+
+                            <small class="text-muted">
+                                Image resolution distribution
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="table-responsive">
+
+                        <table class="table table-sm
+                                      table-hover align-middle mb-0">
+
+                            <thead class="table-light">
+
+                                <tr>
+
+                                    <th>Dimension</th>
+
+                                    <th>Images</th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody>
+
+                                {% for dimension, count in dimensions.items %}
+
+                                <tr>
+
+                                    <td class="fw-semibold">
+                                        {{ dimension }}
+                                    </td>
+
+                                    <td>
+                                        {{ count }}
+                                    </td>
+
+                                </tr>
+
+                                {% empty %}
+
+                                <tr>
+
+                                    <td colspan="2"
+                                        class="text-center text-muted py-4">
+
+                                        No dimension information available.
+
+                                    </td>
+
+                                </tr>
+
+                                {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             ECG IMAGE PREVIEW
+        ====================================================== -->
+
+        <div class="border rounded p-4 p-lg-5 mb-5 wow fadeInUp"
+             data-wow-delay="0.2s">
+
+            <div class="d-flex align-items-center mb-5">
+
+                <div class="d-flex align-items-center
+                            justify-content-center
+                            bg-light text-primary rounded-3 flex-shrink-0"
+                     style="width:52px;height:52px;">
+
+                    <i class="fas fa-wave-square fa-lg"></i>
+
+                </div>
+
+                <div class="ms-3">
+
+                    <h4 class="mb-1">
+                        Client B ECG Image Preview
+                    </h4>
+
+                    <small class="text-muted">
+                        Sample ECG images from training and testing data
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 TRAIN
+            ================================================== -->
+
+            <div class="mb-5">
+
+                <div class="d-flex align-items-center mb-4">
+
+                    <span class="badge bg-primary px-3 py-2">
+                        <i class="fas fa-brain me-1"></i>
+                        TRAIN
+                    </span>
+
+                </div>
+
+
+                <!-- ABNORMAL -->
+
+                <h6 class="fw-semibold mb-3">
+
+                    <span class="text-danger">
+
+                        <i class="fas fa-heartbeat me-2"></i>
+
+                        Abnormal ECGs
+
+                    </span>
+
+                </h6>
+
+
+                <div class="row g-3 mb-4">
+
+                    {% for image in client_previews.train.Abnormal %}
+
+                    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6">
+
+                        <div class="border rounded overflow-hidden h-100">
+
+                            <img
+                                src="{{ image.url }}"
+                                alt="{{ image.name }}"
+                                class="img-fluid w-100"
+                                loading="lazy"
+                                style="height:150px;object-fit:cover;"
+                            >
+
+                            <div class="p-2 text-center">
+
+                                <small class="text-muted text-truncate d-block">
+
+                                    {{ image.name }}
+
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    {% empty %}
+
+                    <div class="col-12">
+
+                        <p class="text-muted mb-0">
+                            No abnormal training images found.
+                        </p>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+
+                <!-- NORMAL -->
+
+                <h6 class="fw-semibold mb-3">
+
+                    <span class="text-success">
+
+                        <i class="fas fa-check-circle me-2"></i>
+
+                        Normal ECGs
+
+                    </span>
+
+                </h6>
+
+
+                <div class="row g-3">
+
+                    {% for image in client_previews.train.Normal %}
+
+                    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6">
+
+                        <div class="border rounded overflow-hidden h-100">
+
+                            <img
+                                src="{{ image.url }}"
+                                alt="{{ image.name }}"
+                                class="img-fluid w-100"
+                                loading="lazy"
+                                style="height:150px;object-fit:cover;"
+                            >
+
+                            <div class="p-2 text-center">
+
+                                <small class="text-muted text-truncate d-block">
+
+                                    {{ image.name }}
+
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    {% empty %}
+
+                    <div class="col-12">
+
+                        <p class="text-muted mb-0">
+                            No normal training images found.
+                        </p>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 TEST
+            ================================================== -->
+
+            <div>
+
+                <div class="d-flex align-items-center mb-4">
+
+                    <span class="badge bg-dark px-3 py-2">
+
+                        <i class="fas fa-vial me-1"></i>
+
+                        TEST
+
+                    </span>
+
+                </div>
+
+
+                <!-- ABNORMAL -->
+
+                <h6 class="fw-semibold mb-3">
+
+                    <span class="text-danger">
+
+                        <i class="fas fa-heartbeat me-2"></i>
+
+                        Abnormal ECGs
+
+                    </span>
+
+                </h6>
+
+
+                <div class="row g-3 mb-4">
+
+                    {% for image in client_previews.test.Abnormal %}
+
+                    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6">
+
+                        <div class="border rounded overflow-hidden h-100">
+
+                            <img
+                                src="{{ image.url }}"
+                                alt="{{ image.name }}"
+                                class="img-fluid w-100"
+                                loading="lazy"
+                                style="height:150px;object-fit:cover;"
+                            >
+
+                            <div class="p-2 text-center">
+
+                                <small class="text-muted text-truncate d-block">
+
+                                    {{ image.name }}
+
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    {% empty %}
+
+                    <div class="col-12">
+
+                        <p class="text-muted mb-0">
+                            No abnormal testing images found.
+                        </p>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+
+                <!-- NORMAL -->
+
+                <h6 class="fw-semibold mb-3">
+
+                    <span class="text-success">
+
+                        <i class="fas fa-check-circle me-2"></i>
+
+                        Normal ECGs
+
+                    </span>
+
+                </h6>
+
+
+                <div class="row g-3">
+
+                    {% for image in client_previews.test.Normal %}
+
+                    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6">
+
+                        <div class="border rounded overflow-hidden h-100">
+
+                            <img
+                                src="{{ image.url }}"
+                                alt="{{ image.name }}"
+                                class="img-fluid w-100"
+                                loading="lazy"
+                                style="height:150px;object-fit:cover;"
+                            >
+
+                            <div class="p-2 text-center">
+
+                                <small class="text-muted text-truncate d-block">
+
+                                    {{ image.name }}
+
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    {% empty %}
+
+                    <div class="col-12">
+
+                        <p class="text-muted mb-0">
+                            No normal testing images found.
+                        </p>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             DUPLICATE ANALYSIS
+        ====================================================== -->
+
+        <div class="border rounded p-4 p-lg-5 wow fadeInUp"
+             data-wow-delay="0.2s">
+
+            <div class="d-flex align-items-center mb-4">
+
+                <div class="d-flex align-items-center
+                            justify-content-center
+                            bg-light text-primary rounded-3 flex-shrink-0"
+                     style="width:52px;height:52px;">
+
+                    <i class="fas fa-copy fa-lg"></i>
+
+                </div>
+
+                <div class="ms-3">
+
+                    <h4 class="mb-1">
+                        Duplicate Image Analysis
+                    </h4>
+
+                    <small class="text-muted">
+                        File-content based duplicate detection
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            {% if duplicate_count > 0 %}
+
+            <div class="alert alert-warning d-flex align-items-start mb-4">
+
+                <i class="fas fa-exclamation-triangle
+                          me-3 mt-1"></i>
+
+                <div>
+
+                    <strong>
+                        {{ duplicate_count }}
+                        duplicate file group(s) detected.
+                    </strong>
+
+                    <p class="mb-0 mt-1 small">
+
+                        Identical images were detected using
+                        file-content hashing.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle mb-0">
+
+                    <thead class="table-light">
+
+                        <tr>
+
+                            <th>
+                                File 1
+                            </th>
+
+                            <th>
+                                File 2
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for duplicate in duplicate_files %}
+
+                        <tr>
+
+                            <td>
+                                {{ duplicate.file_1 }}
+                            </td>
+
+                            <td>
+                                {{ duplicate.file_2 }}
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            {% else %}
+
+            <div class="alert alert-success d-flex align-items-center mb-0">
+
+                <i class="fas fa-check-circle me-3"></i>
+
+                <span>
+                    No exact duplicate images detected.
+                </span>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+
+    </div>
+
+</div>
+
+<!-- =========================================================
+     CLIENT B DATASET PAGE END
+========================================================= -->
+
+<!-- footer start-->
+    <div class="container-fluid footer position-relative bg-dark text-white-50 py-5 wow fadeIn" data-wow-delay="0.1s">
+        <div class="container">
+            <div class="row g-5 py-5">
+                <div class="col-lg-5 pe-lg-5">
+                    <a href="/" class="navbar-brand">
+                        <h1 class="h1 text-primary mb-3">
+                            ECG<span class="text-white">Fed</span>
+                        </h1>
+                    </a>
+                    <p class="fs-5 mb-4">A privacy-preserving ECG classification platform powered by Deep Learning and
+                        Federated Learning.</p>
+
+                    <p>
+                        <i class="fa fa-heartbeat me-2"></i>
+                        ECG Classification
+                    </p>
+                    <p>
+                        <i class="fa fa-brain me-2"></i>
+                        EfficientNetB0 Deep Learning
+                    </p>
+                    <p>
+                        <i class="fa fa-network-wired me-2"></i>
+                        Federated Averaging
+                    </p>
+
+                    <div class="d-flex mt-4">
+                        <span class="btn btn-lg-square btn-primary me-2">
+                            <i class="fas fa-heartbeat"></i>
+                        </span>
+                        <span class="btn btn-lg-square btn-primary me-2">
+                            <i class="fas fa-shield-alt"></i>
+                        </span>
+                        <span class="btn btn-lg-square btn-primary me-2">
+                            <i class="fas fa-brain"></i>
+                        </span>
+                        <span class="btn btn-lg-square btn-primary">
+                            <i class="fas fa-network-wired"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="col-lg-7 ps-lg-5">
+                    <div class="row g-5">
+                        <div class="col-sm-6">
+                            <h4 class="text-light mb-4">System Access</h4>
+                            <a class="btn btn-link" href="/">Home</a>
+                            <a class="btn btn-link" href="/admin_login/">Admin Login</a>
+                            <a class="btn btn-link" href="/client_a_login/">Client A Login</a>
+                            <a class="btn btn-link" href="/client_b_login/">Client B Login</a>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <h4 class="text-light mb-4">Core Technology</h4>
+                            <span class="btn btn-link">ECG Classification</span>
+                            <span class="btn btn-link">EfficientNetB0</span>
+                            <span class="btn btn-link">Federated Learning</span>
+                            <span class="btn btn-link">FedAvg Aggregation</span>
+                        </div>
+
+                        <div class="col-sm-12">
+                            <div class="bg-primary rounded p-4">
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-shield-alt fa-2x text-white me-3"></i>
+                                    <div>
+                                        <h5 class="text-white mb-1">Privacy-Preserving AI</h5>
+                                        <p class="text-white mb-0">Client training data remains local while model
+                                            knowledge is aggregated through Federated Averaging.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-top border-secondary pt-4">
+                <div class="row">
+                    <div class="col-md-6 text-center text-md-start">
+                        <p class="mb-0">&copy; 2026 Federated ECG Classification System. All Rights Reserved.</p>
+                    </div>
+                    <div class="col-md-6 text-center text-md-end">
+                        <p class="mb-0">Deep Learning &nbsp;|&nbsp; Federated Learning &nbsp;|&nbsp; ECG AI</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="container-fluid copyright bg-dark text-white-50 py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0">&copy; 2026 Federated ECG Classification System. All Rights Reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <p class="mb-0">Powered by Deep Learning &amp; Federated Learning</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square rounded-circle back-to-top"><i
+            class="bi bi-arrow-up"></i></a>
+
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'lib/wow/wow.min.js' %}"></script>
+    <script src="{% static 'lib/easing/easing.min.js' %}"></script>
+    <script src="{% static 'lib/waypoints/waypoints.min.js' %}"></script>
+    <script src="{% static 'lib/counterup/counterup.min.js' %}"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+
+</html>

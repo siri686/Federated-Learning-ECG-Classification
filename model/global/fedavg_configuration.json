@@ -1,0 +1,20 @@
+{
+    "algorithm": "Federated Averaging (FedAvg)",
+    "model": "EfficientNetB0",
+    "clients": [
+        "client_A",
+        "client_B"
+    ],
+    "client_A_train_images": 5790,
+    "client_B_train_images": 5786,
+    "total_train_images": 11576,
+    "client_A_weight": 0.5001727712508639,
+    "client_B_weight": 0.49982722874913615,
+    "image_size": 224,
+    "batch_size": 32,
+    "classes": [
+        "Abnormal",
+        "Normal"
+    ],
+    "aggregation": "Weighted average of client model parameters"
+}

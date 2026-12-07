@@ -1,0 +1,9 @@
+layer_name,layer_type,output_shape,parameters,trainable
+input_layer_1,InputLayer,N/A,0,True
+sequential,Sequential,"(None, 224, 224, 3)",0,True
+efficientnetb0,Functional,"(None, 7, 7, 1280)",4049571,False
+global_average_pooling2d,GlobalAveragePooling2D,N/A,0,True
+dropout,Dropout,N/A,0,True
+dense,Dense,N/A,163968,True
+dropout_1,Dropout,N/A,0,True
+dense_1,Dense,N/A,129,True

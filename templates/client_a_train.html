@@ -1,0 +1,1945 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Federated ECG Classification</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords" content="ECG, ECG Classification, Federated Learning">
+    <meta name="description" content="Federated Learning based ECG Classification System">
+    <link href="{% static 'img/favicon.ico' %}" rel="icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&family=Red+Rose:wght@600;700&display=swap"
+        rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.4/font/bootstrap-icons.css">
+    <link href="{% static 'lib/animate/animate.min.css' %}" rel="stylesheet">
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Spinner Start -->
+    <div id="spinner"
+        class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+        <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;"></div>
+    </div>
+    <!-- Spinner End -->
+
+
+    <div class="container-fluid py-2 d-none d-lg-flex">
+        <div class="container">
+            <div class="d-flex justify-content-between">
+                <div>
+                    <small class="me-3"><i class="fa fa-heartbeat me-2"></i>ECG Classification</small>
+                    <small class="me-3"><i class="fa fa-shield-alt me-2"></i>Privacy-Preserving AI</small>
+                </div>
+                <div>
+                    <small class="me-3"><i class="fa fa-network-wired me-2"></i>Federated Learning</small>
+                    <small><i class="fa fa-brain me-2"></i>EfficientNetB0</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="container-fluid bg-primary text-white pt-4 pb-5 d-none d-lg-flex">
+        <div class="container pb-2">
+            <div class="d-flex align-items-center justify-content-between">
+                <div class="d-flex">
+                    <i class="bi bi-shield-lock fs-2"></i>
+                    <div class="ms-3">
+                        <h5 class="text-white mb-0">Privacy</h5>
+                        <span>Local ECG Data Protection</span>
+                    </div>
+                </div>
+                <a href="/" class="h1 text-white mb-0">
+                    <i class="fas fa-heartbeat me-2"></i>ECG <span class="text-dark">AI</span>
+                </a>
+                <div class="d-flex">
+                    <i class="bi bi-diagram-3 fs-2"></i>
+                    <div class="ms-3">
+                        <h5 class="text-white mb-0">Federated AI</h5>
+                        <span>EfficientNetB0 + FedAvg</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Navbar Start -->
+    <div class="container-fluid sticky-top">
+        <div class="container">
+            <nav class="navbar navbar-expand-lg navbar-light bg-white py-lg-0 px-lg-3">
+                <a href="index.html" class="navbar-brand d-lg-none">
+                    <h1 class="text-primary m-0">Lab<span class="text-dark">sky</span></h1>
+                </a>
+                <button type="button" class="navbar-toggler me-0" data-bs-toggle="collapse"
+                    data-bs-target="#navbarCollapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarCollapse">
+                    <div class="navbar-nav align-items-lg-center gap-lg-2">
+                        <a href="/client_a_home/" class="nav-item nav-link active px-3 py-2">
+                            <i class="fas fa-home me-2"></i>Home
+                        </a>
+                        <a href="/client_a_view_dataset/" class="nav-item nav-link px-3 py-2">
+                            <i class="fas fa-database me-2"></i>View Dataset
+                        </a>
+                        <a href="{% url 'client_a_train' %}" class="nav-item nav-link px-3 py-2">
+                            <i class="fas fa-brain me-2"></i>Train Model
+                        </a>
+                        <a href="/client_a_predict/" class="nav-item nav-link px-3 py-2">
+                            <i class="fas fa-heartbeat me-2"></i>Predict
+                        </a>
+                        <a href="{% url 'client_a_feedback' %}" class="nav-item nav-link px-3 py-2">
+                            <i class="fas fa-comments me-2"></i>Feedback
+                        </a>
+                        <a href="{% url 'logout' %}" class="nav-item nav-link px-3 py-2">
+                            <i class="fas fa-sign-out-alt me-2"></i>Logout
+                        </a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </div>
+    <!-- Navbar End -->
+
+    <!-- =========================================================
+     CLIENT A TRAINING PAGE
+========================================================= -->
+
+<div class="container-fluid py-5">
+
+    <div class="container">
+
+
+        <!-- =====================================================
+             PAGE HEADER
+        ====================================================== -->
+
+        <div class="row align-items-center mb-5 wow fadeInUp"
+             data-wow-delay="0.1s">
+
+            <div class="col-lg-8">
+
+                <span class="text-primary fw-bold">
+
+                    <i class="fas fa-brain me-2"></i>
+
+                    CLIENT A MODEL TRAINING
+
+                </span>
+
+                <h1 class="display-5 fw-bold mt-2 mb-3">
+
+                    ECG Classification Training
+
+                </h1>
+
+                <p class="text-muted fs-5 mb-0"
+                   style="max-width:750px;">
+
+                    Train and evaluate the Client A local ECG
+                    classification model using EfficientNetB0
+                    transfer learning.
+
+                </p>
+
+            </div>
+
+
+            <div class="col-lg-4 mt-4 mt-lg-0">
+
+                <div class="d-flex align-items-center
+                            justify-content-lg-end">
+
+                    <div class="d-flex align-items-center
+                                justify-content-center
+                                bg-light text-primary
+                                rounded-circle
+                                flex-shrink-0 me-3"
+                         style="width:58px;height:58px;">
+
+                        <i class="fas fa-microchip fa-lg"></i>
+
+                    </div>
+
+                    <div>
+
+                        <small class="text-muted d-block">
+                            Local Model
+                        </small>
+
+                        <span class="text-primary fw-semibold">
+
+                            EfficientNetB0
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             ERROR MESSAGE
+        ====================================================== -->
+
+        {% if error %}
+
+        <div class="alert alert-danger d-flex align-items-start
+                    mb-5 wow fadeInUp"
+             data-wow-delay="0.1s">
+
+            <i class="fas fa-exclamation-triangle
+                      fa-lg me-3 mt-1"></i>
+
+            <div>
+
+                <h6 class="fw-bold mb-1">
+                    Training Error
+                </h6>
+
+                <p class="mb-0">
+                    {{ error }}
+                </p>
+
+                {% if training_error %}
+
+                <pre class="mt-3 mb-0 p-3 bg-dark text-white rounded"
+                     style="white-space:pre-wrap;">{{ training_error }}</pre>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- =====================================================
+             ALGORITHM OVERVIEW
+        ====================================================== -->
+
+        <div class="border rounded p-4 mb-5 wow fadeInUp"
+             data-wow-delay="0.2s">
+
+            <div class="d-flex align-items-center mb-4">
+
+                <div class="d-flex align-items-center
+                            justify-content-center
+                            bg-light text-primary
+                            rounded-3 flex-shrink-0"
+                     style="width:52px;height:52px;">
+
+                    <i class="fas fa-project-diagram fa-lg"></i>
+
+                </div>
+
+                <div class="ms-3">
+
+                    <h4 class="mb-1">
+                        Algorithm Overview
+                    </h4>
+
+                    <small class="text-muted">
+                        Client A local learning configuration
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <div class="row g-4">
+
+
+                <!-- MODEL -->
+
+                <div class="col-lg-3 col-md-6">
+
+                    <div class="bg-light rounded p-4 h-100">
+
+                        <div class="text-primary mb-3">
+
+                            <i class="fas fa-brain fa-2x"></i>
+
+                        </div>
+
+                        <small class="text-muted d-block">
+                            Deep Learning Model
+                        </small>
+
+                        <h5 class="mb-0 mt-1">
+                            EfficientNetB0
+                        </h5>
+
+                    </div>
+
+                </div>
+
+
+                <!-- APPLICATION -->
+
+                <div class="col-lg-3 col-md-6">
+
+                    <div class="bg-light rounded p-4 h-100">
+
+                        <div class="text-primary mb-3">
+
+                            <i class="fas fa-heartbeat fa-2x"></i>
+
+                        </div>
+
+                        <small class="text-muted d-block">
+                            Application
+                        </small>
+
+                        <h5 class="mb-0 mt-1">
+                            ECG Classification
+                        </h5>
+
+                    </div>
+
+                </div>
+
+
+                <!-- APPROACH -->
+
+                <div class="col-lg-3 col-md-6">
+
+                    <div class="bg-light rounded p-4 h-100">
+
+                        <div class="text-primary mb-3">
+
+                            <i class="fas fa-layer-group fa-2x"></i>
+
+                        </div>
+
+                        <small class="text-muted d-block">
+                            Learning Approach
+                        </small>
+
+                        <h5 class="mb-0 mt-1">
+                            Transfer Learning
+                        </h5>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CLASSES -->
+
+                <div class="col-lg-3 col-md-6">
+
+                    <div class="bg-light rounded p-4 h-100">
+
+                        <div class="text-primary mb-3">
+
+                            <i class="fas fa-tags fa-2x"></i>
+
+                        </div>
+
+                        <small class="text-muted d-block">
+                            Classification
+                        </small>
+
+                        <h5 class="mb-0 mt-1">
+                            Normal / Abnormal
+                        </h5>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- DESCRIPTION -->
+
+            <div class="mt-4 pt-4 border-top">
+
+                <h5 class="mb-3">
+
+                    <i class="fas fa-info-circle text-primary me-2"></i>
+
+                    About the Model
+
+                </h5>
+
+                <p class="text-muted mb-3">
+
+                    EfficientNetB0 is used as a convolutional neural
+                    network for ECG image classification. ImageNet
+                    pretrained weights are used as a feature extractor,
+                    while the classification layers are trained to
+                    classify ECG images into Abnormal and Normal
+                    categories.
+
+                </p>
+
+                <p class="text-muted mb-0">
+
+                    Data augmentation is applied using Random Rotation,
+                    Random Zoom and Random Contrast to improve model
+                    generalization.
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        {% if not training_exists %}
+
+
+        <!-- =====================================================
+             FIRST TRAINING
+        ====================================================== -->
+
+        <div class="row justify-content-center mb-5">
+
+            <div class="col-lg-7">
+
+                <div class="border rounded p-5 text-center
+                            wow fadeInUp"
+                     data-wow-delay="0.2s">
+
+                    <div class="d-flex align-items-center
+                                justify-content-center
+                                bg-light text-primary
+                                rounded-circle mx-auto mb-4"
+                         style="width:80px;height:80px;">
+
+                        <i class="fas fa-play fa-2x"></i>
+
+                    </div>
+
+                    <h3 class="mb-3">
+                        Client A Model Not Trained
+                    </h3>
+
+                    <p class="text-muted mb-4">
+
+                        The local EfficientNetB0 model has not
+                        been trained yet. Start training using
+                        the Client A ECG dataset.
+
+                    </p>
+
+                    <form method="POST">
+
+                        {% csrf_token %}
+
+                        <button type="submit"
+                                class="btn btn-primary px-5 py-3">
+
+                            <i class="fas fa-play me-2"></i>
+
+                            Train Client A
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        {% else %}
+
+
+        <!-- =====================================================
+             TRAINING STATUS
+        ====================================================== -->
+
+        {% with latest=training_history|last %}
+
+        <div class="border rounded p-4 mb-5 wow fadeInUp"
+             data-wow-delay="0.2s">
+
+            <div class="d-flex align-items-center
+                        justify-content-between
+                        flex-wrap gap-3 mb-4">
+
+                <div class="d-flex align-items-center">
+
+                    <div class="d-flex align-items-center
+                                justify-content-center
+                                bg-success-subtle text-success
+                                rounded-3 flex-shrink-0"
+                         style="width:52px;height:52px;">
+
+                        <i class="fas fa-check-circle fa-lg"></i>
+
+                    </div>
+
+                    <div class="ms-3">
+
+                        <h4 class="mb-1">
+                            Training Completed
+                        </h4>
+
+                        <small class="text-muted">
+                            Latest Client A training results
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <form method="POST"
+                      onsubmit="
+                      return confirm(
+                      'Train Client A again?'
+                      );">
+
+                    {% csrf_token %}
+
+                    <button type="submit"
+                            class="btn btn-outline-primary px-4">
+
+                        <i class="fas fa-redo me-2"></i>
+
+                        Train Again
+
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <div class="row g-4">
+
+
+                <!-- TRAIN ACCURACY -->
+
+                <div class="col-xl-3 col-md-6">
+
+                    <div class="bg-light rounded p-4 h-100">
+
+                        <div class="d-flex
+                                    align-items-center
+                                    justify-content-between">
+
+                            <div>
+
+                                <small class="text-muted">
+                                    Training Accuracy
+                                </small>
+
+                                <h3 class="fw-bold mb-0 mt-1">
+
+                                    {{ latest.accuracy|floatformat:4 }}
+
+                                </h3>
+
+                            </div>
+
+                            <i class="fas fa-chart-line
+                                      text-primary fa-2x"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- VALIDATION ACCURACY -->
+
+                <div class="col-xl-3 col-md-6">
+
+                    <div class="bg-light rounded p-4 h-100">
+
+                        <div class="d-flex
+                                    align-items-center
+                                    justify-content-between">
+
+                            <div>
+
+                                <small class="text-muted">
+                                    Validation Accuracy
+                                </small>
+
+                                <h3 class="fw-bold mb-0 mt-1">
+
+                                    {{ latest.val_accuracy|floatformat:4 }}
+
+                                </h3>
+
+                            </div>
+
+                            <i class="fas fa-bullseye
+                                      text-primary fa-2x"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TRAIN LOSS -->
+
+                <div class="col-xl-3 col-md-6">
+
+                    <div class="bg-light rounded p-4 h-100">
+
+                        <div class="d-flex
+                                    align-items-center
+                                    justify-content-between">
+
+                            <div>
+
+                                <small class="text-muted">
+                                    Training Loss
+                                </small>
+
+                                <h3 class="fw-bold mb-0 mt-1">
+
+                                    {{ latest.loss|floatformat:4 }}
+
+                                </h3>
+
+                            </div>
+
+                            <i class="fas fa-chart-area
+                                      text-primary fa-2x"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- VALIDATION LOSS -->
+
+                <div class="col-xl-3 col-md-6">
+
+                    <div class="bg-light rounded p-4 h-100">
+
+                        <div class="d-flex
+                                    align-items-center
+                                    justify-content-between">
+
+                            <div>
+
+                                <small class="text-muted">
+                                    Validation Loss
+                                </small>
+
+                                <h3 class="fw-bold mb-0 mt-1">
+
+                                    {{ latest.val_loss|floatformat:4 }}
+
+                                </h3>
+
+                            </div>
+
+                            <i class="fas fa-wave-square
+                                      text-primary fa-2x"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="mt-4 pt-4 border-top">
+
+                <div class="d-flex align-items-center">
+
+                    <i class="fas fa-clock text-primary me-2"></i>
+
+                    <span class="text-muted">
+                        Epochs Completed:
+                    </span>
+
+                    <strong class="ms-2">
+                        {{ metrics.epochs }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endwith %}
+
+
+        <!-- =====================================================
+             DATASET & TRAINING CONFIGURATION
+        ====================================================== -->
+
+        <div class="row g-4 mb-5">
+
+
+            <!-- DATASET -->
+
+            <div class="col-lg-6 wow fadeInUp"
+                 data-wow-delay="0.2s">
+
+                <div class="border rounded p-4 h-100">
+
+                    <div class="d-flex align-items-center mb-4">
+
+                        <div class="d-flex align-items-center
+                                    justify-content-center
+                                    bg-light text-primary
+                                    rounded-3 flex-shrink-0"
+                             style="width:52px;height:52px;">
+
+                            <i class="fas fa-database fa-lg"></i>
+
+                        </div>
+
+                        <div class="ms-3">
+
+                            <h4 class="mb-1">
+                                Dataset Information
+                            </h4>
+
+                            <small class="text-muted">
+                                Client A training data
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="table-responsive">
+
+                        <table class="table align-middle mb-0">
+
+                            <tbody>
+
+                                <tr>
+                                    <th class="text-muted fw-normal">
+                                        Client
+                                    </th>
+                                    <td class="text-end fw-semibold">
+                                        {{ metrics.client }}
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <th class="text-muted fw-normal">
+                                        Model
+                                    </th>
+                                    <td class="text-end fw-semibold">
+                                        {{ metrics.model }}
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <th class="text-muted fw-normal">
+                                        Training Images
+                                    </th>
+                                    <td class="text-end fw-semibold">
+                                        {{ metrics.train_images }}
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <th class="text-muted fw-normal">
+                                        Testing Images
+                                    </th>
+                                    <td class="text-end fw-semibold">
+                                        {{ metrics.test_images }}
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <th class="text-muted fw-normal">
+                                        Image Size
+                                    </th>
+                                    <td class="text-end fw-semibold">
+                                        {{ metrics.image_size }}
+                                        ×
+                                        {{ metrics.image_size }}
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- CONFIGURATION -->
+
+            <div class="col-lg-6 wow fadeInUp"
+                 data-wow-delay="0.3s">
+
+                <div class="border rounded p-4 h-100">
+
+                    <div class="d-flex align-items-center mb-4">
+
+                        <div class="d-flex align-items-center
+                                    justify-content-center
+                                    bg-light text-primary
+                                    rounded-3 flex-shrink-0"
+                             style="width:52px;height:52px;">
+
+                            <i class="fas fa-sliders-h fa-lg"></i>
+
+                        </div>
+
+                        <div class="ms-3">
+
+                            <h4 class="mb-1">
+                                Training Configuration
+                            </h4>
+
+                            <small class="text-muted">
+                                Hyperparameters and augmentation
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="table-responsive">
+
+                        <table class="table align-middle mb-0">
+
+                            <tbody>
+
+                                <tr>
+                                    <th class="text-muted fw-normal">
+                                        Batch Size
+                                    </th>
+                                    <td class="text-end fw-semibold">
+                                        {{ metrics.batch_size }}
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <th class="text-muted fw-normal">
+                                        Epochs
+                                    </th>
+                                    <td class="text-end fw-semibold">
+                                        {{ metrics.epochs }}
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <th class="text-muted fw-normal">
+                                        Learning Rate
+                                    </th>
+                                    <td class="text-end fw-semibold">
+                                        {{ metrics.learning_rate }}
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <th class="text-muted fw-normal">
+                                        Validation Split
+                                    </th>
+                                    <td class="text-end fw-semibold">
+                                        {{ configuration.validation_split }}
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <th class="text-muted fw-normal">
+                                        Classes
+                                    </th>
+                                    <td class="text-end fw-semibold">
+                                        {{ configuration.classes }}
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <th class="text-muted fw-normal">
+                                        Augmentation
+                                    </th>
+                                    <td class="text-end fw-semibold">
+                                        {{ configuration.augmentation }}
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             FINAL TEST RESULTS
+        ====================================================== -->
+
+        <div class="border rounded p-4 mb-5 wow fadeInUp"
+             data-wow-delay="0.2s">
+
+            <div class="d-flex align-items-center mb-4">
+
+                <div class="d-flex align-items-center
+                            justify-content-center
+                            bg-light text-primary
+                            rounded-3 flex-shrink-0"
+                     style="width:52px;height:52px;">
+
+                    <i class="fas fa-chart-bar fa-lg"></i>
+
+                </div>
+
+                <div class="ms-3">
+
+                    <h4 class="mb-1">
+                        Final Test Results
+                    </h4>
+
+                    <small class="text-muted">
+                        Performance of the Client A model
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <div class="row g-4">
+
+
+                <!-- ACCURACY -->
+
+                <div class="col-xl-2 col-md-4 col-sm-6">
+
+                    <div class="bg-light rounded p-3 text-center h-100">
+
+                        <i class="fas fa-bullseye
+                                  text-primary fa-lg mb-2"></i>
+
+                        <small class="text-muted d-block">
+                            Accuracy
+                        </small>
+
+                        <h4 class="fw-bold mb-0 mt-1">
+
+                            {{ metrics.accuracy|floatformat:4 }}
+
+                        </h4>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PRECISION -->
+
+                <div class="col-xl-2 col-md-4 col-sm-6">
+
+                    <div class="bg-light rounded p-3 text-center h-100">
+
+                        <i class="fas fa-crosshairs
+                                  text-primary fa-lg mb-2"></i>
+
+                        <small class="text-muted d-block">
+                            Precision
+                        </small>
+
+                        <h4 class="fw-bold mb-0 mt-1">
+
+                            {{ metrics.precision|floatformat:4 }}
+
+                        </h4>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SENSITIVITY -->
+
+                <div class="col-xl-2 col-md-4 col-sm-6">
+
+                    <div class="bg-light rounded p-3 text-center h-100">
+
+                        <i class="fas fa-heartbeat
+                                  text-danger fa-lg mb-2"></i>
+
+                        <small class="text-muted d-block">
+                            Sensitivity
+                        </small>
+
+                        <h4 class="fw-bold mb-0 mt-1">
+
+                            {{ metrics.sensitivity|floatformat:4 }}
+
+                        </h4>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SPECIFICITY -->
+
+                <div class="col-xl-2 col-md-4 col-sm-6">
+
+                    <div class="bg-light rounded p-3 text-center h-100">
+
+                        <i class="fas fa-check-circle
+                                  text-success fa-lg mb-2"></i>
+
+                        <small class="text-muted d-block">
+                            Specificity
+                        </small>
+
+                        <h4 class="fw-bold mb-0 mt-1">
+
+                            {{ metrics.specificity|floatformat:4 }}
+
+                        </h4>
+
+                    </div>
+
+                </div>
+
+
+                <!-- F1 -->
+
+                <div class="col-xl-2 col-md-4 col-sm-6">
+
+                    <div class="bg-light rounded p-3 text-center h-100">
+
+                        <i class="fas fa-balance-scale
+                                  text-primary fa-lg mb-2"></i>
+
+                        <small class="text-muted d-block">
+                            F1 Score
+                        </small>
+
+                        <h4 class="fw-bold mb-0 mt-1">
+
+                            {{ metrics.f1_score|floatformat:4 }}
+
+                        </h4>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ROC -->
+
+                <div class="col-xl-2 col-md-4 col-sm-6">
+
+                    <div class="bg-light rounded p-3 text-center h-100">
+
+                        <i class="fas fa-chart-line
+                                  text-primary fa-lg mb-2"></i>
+
+                        <small class="text-muted d-block">
+                            ROC-AUC
+                        </small>
+
+                        <h4 class="fw-bold mb-0 mt-1">
+
+                            {{ metrics.roc_auc|floatformat:4 }}
+
+                        </h4>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             CONFUSION MATRIX
+        ====================================================== -->
+
+        <div class="row g-4 mb-5">
+
+
+            <!-- MATRIX -->
+
+            <div class="col-lg-7 wow fadeInUp"
+                 data-wow-delay="0.2s">
+
+                <div class="border rounded p-4 h-100">
+
+                    <div class="d-flex align-items-center mb-4">
+
+                        <div class="d-flex align-items-center
+                                    justify-content-center
+                                    bg-light text-primary
+                                    rounded-3 flex-shrink-0"
+                             style="width:52px;height:52px;">
+
+                            <i class="fas fa-th fa-lg"></i>
+
+                        </div>
+
+                        <div class="ms-3">
+
+                            <h4 class="mb-1">
+                                Confusion Matrix
+                            </h4>
+
+                            <small class="text-muted">
+                                Actual versus predicted classes
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="table-responsive">
+
+                        <table class="table table-bordered
+                                      text-center align-middle mb-0">
+
+                            <thead class="table-light">
+
+                                <tr>
+
+                                    <th>
+                                        Actual / Predicted
+                                    </th>
+
+                                    <th>
+                                        Abnormal
+                                    </th>
+
+                                    <th>
+                                        Normal
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                <tr>
+
+                                    <th>
+                                        Abnormal
+                                    </th>
+
+                                    <td class="fw-bold text-success fs-5">
+
+                                        {{ metrics.true_positive }}
+
+                                    </td>
+
+                                    <td class="fw-bold text-danger fs-5">
+
+                                        {{ metrics.false_negative }}
+
+                                    </td>
+
+                                </tr>
+
+                                <tr>
+
+                                    <th>
+                                        Normal
+                                    </th>
+
+                                    <td class="fw-bold text-danger fs-5">
+
+                                        {{ metrics.false_positive }}
+
+                                    </td>
+
+                                    <td class="fw-bold text-success fs-5">
+
+                                        {{ metrics.true_negative }}
+
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- TP / FP / FN / TN -->
+
+            <div class="col-lg-5 wow fadeInUp"
+                 data-wow-delay="0.3s">
+
+                <div class="border rounded p-4 h-100">
+
+                    <h5 class="mb-4">
+                        Prediction Summary
+                    </h5>
+
+
+                    <div class="row g-3">
+
+
+                        <div class="col-6">
+
+                            <div class="bg-light rounded p-3">
+
+                                <small class="text-muted d-block">
+                                    True Positive
+                                </small>
+
+                                <h4 class="text-success mb-0">
+                                    {{ metrics.true_positive }}
+                                </h4>
+
+                                <small class="text-muted">
+                                    Correct abnormal
+                                </small>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-6">
+
+                            <div class="bg-light rounded p-3">
+
+                                <small class="text-muted d-block">
+                                    False Positive
+                                </small>
+
+                                <h4 class="text-danger mb-0">
+                                    {{ metrics.false_positive }}
+                                </h4>
+
+                                <small class="text-muted">
+                                    Incorrect abnormal
+                                </small>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-6">
+
+                            <div class="bg-light rounded p-3">
+
+                                <small class="text-muted d-block">
+                                    False Negative
+                                </small>
+
+                                <h4 class="text-danger mb-0">
+                                    {{ metrics.false_negative }}
+                                </h4>
+
+                                <small class="text-muted">
+                                    Missed abnormal
+                                </small>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-6">
+
+                            <div class="bg-light rounded p-3">
+
+                                <small class="text-muted d-block">
+                                    True Negative
+                                </small>
+
+                                <h4 class="text-success mb-0">
+                                    {{ metrics.true_negative }}
+                                </h4>
+
+                                <small class="text-muted">
+                                    Correct normal
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             TRAINING GRAPHS
+        ====================================================== -->
+
+        <div class="border rounded p-4 mb-5 wow fadeInUp"
+             data-wow-delay="0.2s">
+
+            <div class="d-flex align-items-center mb-5">
+
+                <div class="d-flex align-items-center
+                            justify-content-center
+                            bg-light text-primary
+                            rounded-3 flex-shrink-0"
+                     style="width:52px;height:52px;">
+
+                    <i class="fas fa-chart-line fa-lg"></i>
+
+                </div>
+
+                <div class="ms-3">
+
+                    <h4 class="mb-1">
+                        Training & Evaluation Graphs
+                    </h4>
+
+                    <small class="text-muted">
+                        Visual analysis of Client A model performance
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <div class="row g-4">
+
+
+                <!-- ACCURACY -->
+
+                <div class="col-lg-6">
+
+                    <div class="bg-light rounded p-3 h-100">
+
+                        <h5 class="mb-3">
+
+                            <i class="fas fa-chart-line
+                                      text-primary me-2"></i>
+
+                            Training Accuracy
+
+                        </h5>
+
+                        <div class="bg-white rounded p-2 text-center">
+
+                            <img
+                                src="{% static 'client_A/training_accuracy.png' %}"
+                                alt="Client A Training Accuracy"
+                                class="img-fluid"
+                            >
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- LOSS -->
+
+                <div class="col-lg-6">
+
+                    <div class="bg-light rounded p-3 h-100">
+
+                        <h5 class="mb-3">
+
+                            <i class="fas fa-chart-area
+                                      text-primary me-2"></i>
+
+                            Training Loss
+
+                        </h5>
+
+                        <div class="bg-white rounded p-2 text-center">
+
+                            <img
+                                src="{% static 'client_A/training_loss.png' %}"
+                                alt="Client A Training Loss"
+                                class="img-fluid"
+                            >
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CONFUSION -->
+
+                <div class="col-lg-6">
+
+                    <div class="bg-light rounded p-3 h-100">
+
+                        <h5 class="mb-3">
+
+                            <i class="fas fa-th
+                                      text-primary me-2"></i>
+
+                            Confusion Matrix
+
+                        </h5>
+
+                        <div class="bg-white rounded p-2 text-center">
+
+                            <img
+                                src="{% static 'client_A/confusion_matrix.png' %}"
+                                alt="Client A Confusion Matrix"
+                                class="img-fluid"
+                            >
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ROC -->
+
+                <div class="col-lg-6">
+
+                    <div class="bg-light rounded p-3 h-100">
+
+                        <h5 class="mb-3">
+
+                            <i class="fas fa-chart-area
+                                      text-primary me-2"></i>
+
+                            ROC Curve
+
+                        </h5>
+
+                        <div class="bg-white rounded p-2 text-center">
+
+                            <img
+                                src="{% static 'client_A/roc_curve.png' %}"
+                                alt="Client A ROC Curve"
+                                class="img-fluid"
+                            >
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             TRAINING HISTORY
+        ====================================================== -->
+
+        <div class="border rounded p-4 mb-5 wow fadeInUp"
+             data-wow-delay="0.2s">
+
+            <div class="d-flex align-items-center mb-4">
+
+                <div class="d-flex align-items-center
+                            justify-content-center
+                            bg-light text-primary
+                            rounded-3 flex-shrink-0"
+                     style="width:52px;height:52px;">
+
+                    <i class="fas fa-history fa-lg"></i>
+
+                </div>
+
+                <div class="ms-3">
+
+                    <h4 class="mb-1">
+                        Training History
+                    </h4>
+
+                    <small class="text-muted">
+                        Epoch-by-epoch model performance
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <div class="table-responsive">
+
+                <table class="table table-hover
+                              align-middle mb-0">
+
+                    <thead class="table-light">
+
+                        <tr>
+
+                            {% for key in training_history.0.keys %}
+
+                            <th>
+                                {{ key|title }}
+                            </th>
+
+                            {% endfor %}
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for row in training_history %}
+
+                        <tr>
+
+                            {% for value in row.values %}
+
+                            <td>
+                                {{ value }}
+                            </td>
+
+                            {% endfor %}
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             CLASSIFICATION REPORT
+        ====================================================== -->
+
+        <div class="border rounded p-4 mb-5 wow fadeInUp"
+             data-wow-delay="0.3s">
+
+            <div class="d-flex align-items-center mb-4">
+
+                <div class="d-flex align-items-center
+                            justify-content-center
+                            bg-light text-primary
+                            rounded-3 flex-shrink-0"
+                     style="width:52px;height:52px;">
+
+                    <i class="fas fa-file-alt fa-lg"></i>
+
+                </div>
+
+                <div class="ms-3">
+
+                    <h4 class="mb-1">
+                        Classification Report
+                    </h4>
+
+                    <small class="text-muted">
+                        Class-level evaluation metrics
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <div class="table-responsive">
+
+                <table class="table table-hover
+                              align-middle mb-0">
+
+                    <thead class="table-light">
+
+                        <tr>
+
+                            {% for key in classification_report.0.keys %}
+
+                            <th>
+                                {{ key|title }}
+                            </th>
+
+                            {% endfor %}
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for row in classification_report %}
+
+                        <tr>
+
+                            {% for value in row.values %}
+
+                            <td>
+                                {{ value }}
+                            </td>
+
+                            {% endfor %}
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             TRAINING CONFIGURATION
+        ====================================================== -->
+
+        <div class="border rounded p-4 mb-5 wow fadeInUp"
+             data-wow-delay="0.2s">
+
+            <div class="d-flex align-items-center mb-4">
+
+                <div class="d-flex align-items-center
+                            justify-content-center
+                            bg-light text-primary
+                            rounded-3 flex-shrink-0"
+                     style="width:52px;height:52px;">
+
+                    <i class="fas fa-cogs fa-lg"></i>
+
+                </div>
+
+                <div class="ms-3">
+
+                    <h4 class="mb-1">
+                        Training Configuration
+                    </h4>
+
+                    <small class="text-muted">
+                        Complete model training parameters
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <div class="table-responsive">
+
+                <table class="table table-hover
+                              align-middle mb-0">
+
+                    <tbody>
+
+                        {% for key, value in configuration.items %}
+
+                        <tr>
+
+                            <th class="text-muted fw-normal"
+                                style="width:35%;">
+
+                                {{ key|title }}
+
+                            </th>
+
+                            <td class="fw-semibold">
+
+                                {{ value }}
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             MODEL ARCHITECTURE
+        ====================================================== -->
+
+        <div class="border rounded p-4 mb-5 wow fadeInUp"
+             data-wow-delay="0.3s">
+
+            <div class="d-flex align-items-center mb-4">
+
+                <div class="d-flex align-items-center
+                            justify-content-center
+                            bg-light text-primary
+                            rounded-3 flex-shrink-0"
+                     style="width:52px;height:52px;">
+
+                    <i class="fas fa-network-wired fa-lg"></i>
+
+                </div>
+
+                <div class="ms-3">
+
+                    <h4 class="mb-1">
+                        Model Architecture
+                    </h4>
+
+                    <small class="text-muted">
+                        EfficientNetB0 model structure
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <div class="table-responsive">
+
+                <table class="table table-hover
+                              align-middle mb-0">
+
+                    <thead class="table-light">
+
+                        <tr>
+
+                            {% for key in model_summary.0.keys %}
+
+                            <th>
+                                {{ key|title }}
+                            </th>
+
+                            {% endfor %}
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for row in model_summary %}
+
+                        <tr>
+
+                            {% for value in row.values %}
+
+                            <td>
+                                {{ value }}
+                            </td>
+
+                            {% endfor %}
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             TRAINING FOOTER
+        ====================================================== -->
+
+        <div class="text-center text-muted py-3">
+
+            <small>
+
+                <i class="fas fa-shield-alt me-1"></i>
+
+                Client A model is trained locally as part of
+                the federated learning environment.
+
+            </small>
+
+        </div>
+
+
+        {% endif %}
+
+
+    </div>
+
+</div>
+
+<!-- =========================================================
+     CLIENT A TRAINING PAGE END
+========================================================= -->
+
+
+<!-- footer start-->
+    <div class="container-fluid footer position-relative bg-dark text-white-50 py-5 wow fadeIn" data-wow-delay="0.1s">
+        <div class="container">
+            <div class="row g-5 py-5">
+                <div class="col-lg-5 pe-lg-5">
+                    <a href="/" class="navbar-brand">
+                        <h1 class="h1 text-primary mb-3">
+                            ECG<span class="text-white">Fed</span>
+                        </h1>
+                    </a>
+                    <p class="fs-5 mb-4">A privacy-preserving ECG classification platform powered by Deep Learning and
+                        Federated Learning.</p>
+
+                    <p>
+                        <i class="fa fa-heartbeat me-2"></i>
+                        ECG Classification
+                    </p>
+                    <p>
+                        <i class="fa fa-brain me-2"></i>
+                        EfficientNetB0 Deep Learning
+                    </p>
+                    <p>
+                        <i class="fa fa-network-wired me-2"></i>
+                        Federated Averaging
+                    </p>
+
+                    <div class="d-flex mt-4">
+                        <span class="btn btn-lg-square btn-primary me-2">
+                            <i class="fas fa-heartbeat"></i>
+                        </span>
+                        <span class="btn btn-lg-square btn-primary me-2">
+                            <i class="fas fa-shield-alt"></i>
+                        </span>
+                        <span class="btn btn-lg-square btn-primary me-2">
+                            <i class="fas fa-brain"></i>
+                        </span>
+                        <span class="btn btn-lg-square btn-primary">
+                            <i class="fas fa-network-wired"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="col-lg-7 ps-lg-5">
+                    <div class="row g-5">
+                        <div class="col-sm-6">
+                            <h4 class="text-light mb-4">System Access</h4>
+                            <a class="btn btn-link" href="/">Home</a>
+                            <a class="btn btn-link" href="/admin_login/">Admin Login</a>
+                            <a class="btn btn-link" href="/client_a_login/">Client A Login</a>
+                            <a class="btn btn-link" href="/client_b_login/">Client B Login</a>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <h4 class="text-light mb-4">Core Technology</h4>
+                            <span class="btn btn-link">ECG Classification</span>
+                            <span class="btn btn-link">EfficientNetB0</span>
+                            <span class="btn btn-link">Federated Learning</span>
+                            <span class="btn btn-link">FedAvg Aggregation</span>
+                        </div>
+
+                        <div class="col-sm-12">
+                            <div class="bg-primary rounded p-4">
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-shield-alt fa-2x text-white me-3"></i>
+                                    <div>
+                                        <h5 class="text-white mb-1">Privacy-Preserving AI</h5>
+                                        <p class="text-white mb-0">Client training data remains local while model
+                                            knowledge is aggregated through Federated Averaging.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-top border-secondary pt-4">
+                <div class="row">
+                    <div class="col-md-6 text-center text-md-start">
+                        <p class="mb-0">&copy; 2026 Federated ECG Classification System. All Rights Reserved.</p>
+                    </div>
+                    <div class="col-md-6 text-center text-md-end">
+                        <p class="mb-0">Deep Learning &nbsp;|&nbsp; Federated Learning &nbsp;|&nbsp; ECG AI</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="container-fluid copyright bg-dark text-white-50 py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0">&copy; 2026 Federated ECG Classification System. All Rights Reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <p class="mb-0">Powered by Deep Learning &amp; Federated Learning</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square rounded-circle back-to-top"><i
+            class="bi bi-arrow-up"></i></a>
+
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'lib/wow/wow.min.js' %}"></script>
+    <script src="{% static 'lib/easing/easing.min.js' %}"></script>
+    <script src="{% static 'lib/waypoints/waypoints.min.js' %}"></script>
+    <script src="{% static 'lib/counterup/counterup.min.js' %}"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+
+</html>

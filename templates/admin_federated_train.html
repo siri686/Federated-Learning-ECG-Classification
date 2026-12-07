@@ -1,0 +1,1757 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Federated ECG Classification</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords" content="ECG, ECG Classification, Federated Learning">
+    <meta name="description" content="Federated Learning based ECG Classification System">
+    <link href="{% static 'img/favicon.ico' %}" rel="icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&family=Red+Rose:wght@600;700&display=swap"
+        rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.4/font/bootstrap-icons.css">
+    <link href="{% static 'lib/animate/animate.min.css' %}" rel="stylesheet">
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Spinner Start -->
+    <div id="spinner"
+        class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+        <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;"></div>
+    </div>
+    <!-- Spinner End -->
+
+
+    <div class="container-fluid py-2 d-none d-lg-flex">
+        <div class="container">
+            <div class="d-flex justify-content-between">
+                <div>
+                    <small class="me-3"><i class="fa fa-heartbeat me-2"></i>ECG Classification</small>
+                    <small class="me-3"><i class="fa fa-shield-alt me-2"></i>Privacy-Preserving AI</small>
+                </div>
+                <div>
+                    <small class="me-3"><i class="fa fa-network-wired me-2"></i>Federated Learning</small>
+                    <small><i class="fa fa-brain me-2"></i>EfficientNetB0</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="container-fluid bg-primary text-white pt-4 pb-5 d-none d-lg-flex">
+        <div class="container pb-2">
+            <div class="d-flex align-items-center justify-content-between">
+                <div class="d-flex">
+                    <i class="bi bi-shield-lock fs-2"></i>
+                    <div class="ms-3">
+                        <h5 class="text-white mb-0">Privacy</h5>
+                        <span>Local ECG Data Protection</span>
+                    </div>
+                </div>
+                <a href="/" class="h1 text-white mb-0">
+                    <i class="fas fa-heartbeat me-2"></i>ECG <span class="text-dark">AI</span>
+                </a>
+                <div class="d-flex">
+                    <i class="bi bi-diagram-3 fs-2"></i>
+                    <div class="ms-3">
+                        <h5 class="text-white mb-0">Federated AI</h5>
+                        <span>EfficientNetB0 + FedAvg</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Navbar Start -->
+    <div class="container-fluid sticky-top">
+        <div class="container">
+            <nav class="navbar navbar-expand-lg navbar-light bg-white py-lg-0 px-lg-3">
+                <a href="index.html" class="navbar-brand d-lg-none">
+                    <h1 class="text-primary m-0">Lab<span class="text-dark">sky</span></h1>
+                </a>
+                <button type="button" class="navbar-toggler me-0" data-bs-toggle="collapse"
+                    data-bs-target="#navbarCollapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarCollapse">
+                    <div class="navbar-nav align-items-lg-center gap-lg-2">
+                        <a href="/admin_home/" class="nav-item nav-link active px-3 py-2">
+                            <i class="fas fa-home me-2"></i>Home
+                        </a>
+                        <a href="{% url 'admin_view_dataset' %}" class="nav-item nav-link px-3 py-2">
+                            <i class="fas fa-database me-2"></i>View Dataset
+                        </a>
+                        <a href="{% url 'admin_federated_train' %}" class="nav-item nav-link px-3 py-2">
+                            <i class="fas fa-network-wired me-2"></i>Federated Training
+                        </a>
+                        <a href="/admin_view_feedbacks/" class="nav-item nav-link px-3 py-2">
+                            <i class="fas fa-comments me-2"></i>Feedbacks
+                        </a>
+                        <a href="/logout/" class="nav-item nav-link px-3 py-2">
+                            <i class="fas fa-sign-out-alt me-2"></i>Logout
+                        </a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </div>
+    <!-- Navbar End -->
+
+
+
+    {% load static %}
+
+    <div class="container-fluid py-5">
+
+        <div class="container">
+
+            <!-- =====================================================
+             PAGE HEADER
+        ====================================================== -->
+
+            <div class="d-flex align-items-center justify-content-between mb-5">
+
+                <div>
+
+                    <span class="text-primary fw-medium">
+                        FEDERATED LEARNING
+                    </span>
+
+                    <h1 class="display-6 mb-2">
+                        ECG Model Training
+                    </h1>
+
+                    <p class="text-muted mb-0">
+                        Privacy-preserving collaborative ECG classification using FedAvg.
+                    </p>
+
+                </div>
+
+                <div class="d-none d-md-flex align-items-center">
+
+                    <div class="icon-box-primary">
+                        <i class="fas fa-network-wired text-dark fs-3"></i>
+                    </div>
+
+                    <div class="ms-3">
+
+                        <small class="text-muted">
+                            Federated Algorithm
+                        </small>
+
+                        <h5 class="mb-0">
+                            FedAvg
+                        </h5>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =====================================================
+             ERROR
+        ====================================================== -->
+
+            {% if error %}
+
+            <div class="alert alert-danger d-flex align-items-start mb-5">
+
+                <i class="fas fa-exclamation-triangle fs-4 me-3 mt-1"></i>
+
+                <div>
+
+                    <h5 class="mb-1">
+                        Federated Training Error
+                    </h5>
+
+                    <p class="mb-2">
+                        <strong>{{ error }}</strong>
+                    </p>
+
+                    {% if training_error %}
+
+                    <pre class="bg-dark text-white p-3 rounded mb-0"
+                        style="white-space:pre-wrap;">{{ training_error }}</pre>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+            {% endif %}
+
+
+            <!-- =====================================================
+             ALGORITHM OVERVIEW
+        ====================================================== -->
+
+            <div class="row g-4 mb-5">
+
+                <div class="col-xl-4 col-md-6">
+
+                    <div class="service-item h-100">
+
+                        <div class="icon-box-primary mb-4">
+
+                            <i class="fas fa-network-wired text-dark fs-3"></i>
+
+                        </div>
+
+                        <small class="text-muted">
+                            FEDERATED ALGORITHM
+                        </small>
+
+                        <h3 class="mb-2">
+                            FedAvg
+                        </h3>
+
+                        <p class="text-muted mb-0">
+                            Federated Averaging combines locally trained
+                            client models into a global model.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-xl-4 col-md-6">
+
+                    <div class="service-item h-100">
+
+                        <div class="icon-box-primary mb-4">
+
+                            <i class="fas fa-brain text-dark fs-3"></i>
+
+                        </div>
+
+                        <small class="text-muted">
+                            DEEP LEARNING MODEL
+                        </small>
+
+                        <h3 class="mb-2">
+                            EfficientNetB0
+                        </h3>
+
+                        <p class="text-muted mb-0">
+                            Transfer learning architecture used
+                            for ECG image classification.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-xl-4 col-md-6">
+
+                    <div class="service-item h-100">
+
+                        <div class="icon-box-primary mb-4">
+
+                            <i class="fas fa-hospital-alt text-dark fs-3"></i>
+
+                        </div>
+
+                        <small class="text-muted">
+                            PARTICIPATING CLIENTS
+                        </small>
+
+                        <h3 class="mb-2">
+                            Client A + Client B
+                        </h3>
+
+                        <p class="text-muted mb-0">
+                            Independent clients train locally without
+                            directly sharing their ECG datasets.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =====================================================
+             ALGORITHM DESCRIPTION
+        ====================================================== -->
+
+            <div class="bg-light rounded p-4 p-lg-5 mb-5">
+
+                <div class="d-flex align-items-center mb-4">
+
+                    <div class="icon-box-primary me-3">
+
+                        <i class="fas fa-shield-alt text-dark fs-3"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span class="text-primary fw-medium">
+                            FEDERATED LEARNING
+                        </span>
+
+                        <h3 class="mb-0">
+                            How FedAvg Works
+                        </h3>
+
+                    </div>
+
+                </div>
+
+
+                <div class="row g-4">
+
+                    <div class="col-lg-4">
+
+                        <div class="bg-white rounded p-4 h-100 shadow-sm">
+
+                            <div class="mb-3">
+
+                                <span class="badge bg-primary rounded-pill">
+                                    STEP 01
+                                </span>
+
+                            </div>
+
+                            <i class="fas fa-hospital-user text-primary fs-2 mb-3"></i>
+
+                            <h5>
+                                Local Training
+                            </h5>
+
+                            <p class="text-muted mb-0">
+                                Client A and Client B independently
+                                train EfficientNetB0 using their local
+                                ECG datasets.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-lg-4">
+
+                        <div class="bg-white rounded p-4 h-100 shadow-sm">
+
+                            <div class="mb-3">
+
+                                <span class="badge bg-primary rounded-pill">
+                                    STEP 02
+                                </span>
+
+                            </div>
+
+                            <i class="fas fa-cloud-upload-alt text-primary fs-2 mb-3"></i>
+
+                            <h5>
+                                Model Updates
+                            </h5>
+
+                            <p class="text-muted mb-0">
+                                Client model parameters are provided
+                                to the federated aggregation process
+                                instead of sharing raw ECG images.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-lg-4">
+
+                        <div class="bg-white rounded p-4 h-100 shadow-sm">
+
+                            <div class="mb-3">
+
+                                <span class="badge bg-primary rounded-pill">
+                                    STEP 03
+                                </span>
+
+                            </div>
+
+                            <i class="fas fa-layer-group text-primary fs-2 mb-3"></i>
+
+                            <h5>
+                                Global Aggregation
+                            </h5>
+
+                            <p class="text-muted mb-0">
+                                FedAvg performs weighted averaging
+                                to create the global ECG classification
+                                model.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            {% if not training_exists %}
+
+
+            <!-- =====================================================
+             INITIAL TRAINING
+        ====================================================== -->
+
+            <div class="bg-dark rounded p-4 p-lg-5 text-white mb-5">
+
+                <div class="row align-items-center">
+
+                    <div class="col-lg-8">
+
+                        <span class="text-primary fw-medium">
+                            TRAINING REQUIRED
+                        </span>
+
+                        <h2 class="text-white mb-2">
+                            Federated Model Not Trained Yet
+                        </h2>
+
+                        <p class="text-white-50 mb-lg-0">
+                            Client A and Client B models are required
+                            before performing federated aggregation.
+                        </p>
+
+                    </div>
+
+                    <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+
+                        <form method="POST">
+
+                            {% csrf_token %}
+
+                            <button type="submit" class="btn btn-primary py-3 px-4">
+
+                                <i class="fas fa-play me-2"></i>
+
+                                Train Federated Model
+
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            {% else %}
+
+
+            <!-- =====================================================
+             TRAINING STATUS
+        ====================================================== -->
+
+            <div class="mb-5">
+
+                <div class="d-flex align-items-center mb-4">
+
+                    <div class="icon-box-primary me-3">
+
+                        <i class="fas fa-check-circle text-dark fs-3"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span class="text-primary fw-medium">
+                            TRAINING STATUS
+                        </span>
+
+                        <h3 class="mb-0">
+                            Federated Training Completed
+                        </h3>
+
+                    </div>
+
+                </div>
+
+
+                <div class="row g-4">
+
+                    <div class="col-lg-3 col-md-6">
+
+                        <div class="bg-light rounded p-4 h-100 text-center">
+
+                            <i class="fas fa-check-circle text-primary fs-2 mb-3"></i>
+
+                            <small class="text-muted d-block">
+                                STATUS
+                            </small>
+
+                            <h4 class="mb-0">
+                                Completed
+                            </h4>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-lg-3 col-md-6">
+
+                        <div class="bg-light rounded p-4 h-100 text-center">
+
+                            <i class="fas fa-network-wired text-primary fs-2 mb-3"></i>
+
+                            <small class="text-muted d-block">
+                                ALGORITHM
+                            </small>
+
+                            <h4 class="mb-0">
+                                FedAvg
+                            </h4>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-lg-3 col-md-6">
+
+                        <div class="bg-light rounded p-4 h-100 text-center">
+
+                            <i class="fas fa-brain text-primary fs-2 mb-3"></i>
+
+                            <small class="text-muted d-block">
+                                GLOBAL MODEL
+                            </small>
+
+                            <h4 class="mb-0">
+                                EfficientNetB0
+                            </h4>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-lg-3 col-md-6">
+
+                        <div class="bg-light rounded p-4 h-100 text-center">
+
+                            <i class="fas fa-users text-primary fs-2 mb-3"></i>
+
+                            <small class="text-muted d-block">
+                                CLIENTS
+                            </small>
+
+                            <h4 class="mb-0">
+                                2
+                            </h4>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =====================================================
+             DATASET SUMMARY
+        ====================================================== -->
+
+            <div class="row g-4 mb-5">
+
+                <div class="col-lg-6">
+
+                    <div class="service-item h-100">
+
+                        <div class="icon-box-primary mb-4">
+
+                            <i class="fas fa-database text-dark fs-3"></i>
+
+                        </div>
+
+                        <small class="text-muted">
+                            TOTAL TRAINING DATA
+                        </small>
+
+                        <h2 class="mb-2">
+                            {{ global_metrics.total_train_images }}
+                        </h2>
+
+                        <p class="text-muted mb-0">
+                            Combined training images available
+                            across Client A and Client B.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-6">
+
+                    <div class="service-item h-100">
+
+                        <div class="icon-box-primary mb-4">
+
+                            <i class="fas fa-vial text-dark fs-3"></i>
+
+                        </div>
+
+                        <small class="text-muted">
+                            TOTAL TEST DATA
+                        </small>
+
+                        <h2 class="mb-2">
+                            {{ global_metrics.total_test_images }}
+                        </h2>
+
+                        <p class="text-muted mb-0">
+                            Combined testing images used to
+                            evaluate the global model.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =====================================================
+             TRAIN AGAIN
+        ====================================================== -->
+
+            <div class="bg-dark rounded p-4 mb-5">
+
+                <div class="d-flex flex-column flex-md-row
+                        align-items-md-center
+                        justify-content-between">
+
+                    <div>
+
+                        <h4 class="text-white mb-1">
+                            Run Federated Training Again
+                        </h4>
+
+                        <p class="text-white-50 mb-md-0">
+                            Re-run local training and global aggregation.
+                        </p>
+
+                    </div>
+
+                    <form method="POST" onsubmit="return confirm('Run Federated Learning again?');"
+                        class="mt-3 mt-md-0">
+
+                        {% csrf_token %}
+
+                        <button type="submit" class="btn btn-primary px-4 py-2">
+
+                            <i class="fas fa-sync-alt me-2"></i>
+
+                            Train Again
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+
+            <!-- =====================================================
+             FEDAVG CLIENT WEIGHTS
+        ====================================================== -->
+
+            <div class="mb-5">
+
+                <div class="d-flex align-items-center mb-4">
+
+                    <div class="icon-box-primary me-3">
+
+                        <i class="fas fa-balance-scale text-dark fs-3"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span class="text-primary fw-medium">
+                            FEDAVG AGGREGATION
+                        </span>
+
+                        <h3 class="mb-0">
+                            Client Weights
+                        </h3>
+
+                    </div>
+
+                </div>
+
+
+                <div class="row g-4">
+
+                    <div class="col-lg-6">
+
+                        <div class="bg-light rounded p-4 h-100">
+
+                            <div class="d-flex align-items-center mb-4">
+
+                                <div class="icon-box-primary me-3">
+
+                                    <i class="fas fa-hospital-alt text-dark fs-3"></i>
+
+                                </div>
+
+                                <div>
+
+                                    <small class="text-muted">
+                                        CLIENT A
+                                    </small>
+
+                                    <h4 class="mb-0">
+                                        Client A
+                                    </h4>
+
+                                </div>
+
+                            </div>
+
+                            <div class="row g-3">
+
+                                <div class="col-6">
+
+                                    <div class="bg-white rounded p-3">
+
+                                        <small class="text-muted">
+                                            Training Images
+                                        </small>
+
+                                        <h4 class="mb-0">
+                                            {{ global_metrics.client_A_train_images }}
+                                        </h4>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="col-6">
+
+                                    <div class="bg-white rounded p-3">
+
+                                        <small class="text-muted">
+                                            FedAvg Weight
+                                        </small>
+
+                                        <h4 class="mb-0">
+                                            {{ global_metrics.client_A_fedavg_weight|floatformat:6 }}
+                                        </h4>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-lg-6">
+
+                        <div class="bg-light rounded p-4 h-100">
+
+                            <div class="d-flex align-items-center mb-4">
+
+                                <div class="icon-box-primary me-3">
+
+                                    <i class="fas fa-hospital-alt text-dark fs-3"></i>
+
+                                </div>
+
+                                <div>
+
+                                    <small class="text-muted">
+                                        CLIENT B
+                                    </small>
+
+                                    <h4 class="mb-0">
+                                        Client B
+                                    </h4>
+
+                                </div>
+
+                            </div>
+
+                            <div class="row g-3">
+
+                                <div class="col-6">
+
+                                    <div class="bg-white rounded p-3">
+
+                                        <small class="text-muted">
+                                            Training Images
+                                        </small>
+
+                                        <h4 class="mb-0">
+                                            {{ global_metrics.client_B_train_images }}
+                                        </h4>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="col-6">
+
+                                    <div class="bg-white rounded p-3">
+
+                                        <small class="text-muted">
+                                            FedAvg Weight
+                                        </small>
+
+                                        <h4 class="mb-0">
+                                            {{ global_metrics.client_B_fedavg_weight|floatformat:6 }}
+                                        </h4>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="bg-dark rounded p-4 mt-4 text-white">
+
+                    <div class="row align-items-center text-center">
+
+                        <div class="col-md-6">
+
+                            <small class="text-white-50">
+                                TOTAL TRAINING IMAGES
+                            </small>
+
+                            <h3 class="text-white mb-md-0">
+                                {{ global_metrics.total_train_images }}
+                            </h3>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <small class="text-white-50">
+                                TOTAL FEDAVG WEIGHT
+                            </small>
+
+                            <h3 class="text-white mb-0">
+                                1.000000
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =====================================================
+             GLOBAL MODEL METRICS
+        ====================================================== -->
+
+            <div class="mb-5">
+
+                <div class="d-flex align-items-center mb-4">
+
+                    <div class="icon-box-primary me-3">
+
+                        <i class="fas fa-chart-line text-dark fs-3"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span class="text-primary fw-medium">
+                            GLOBAL MODEL
+                        </span>
+
+                        <h3 class="mb-0">
+                            Performance Metrics
+                        </h3>
+
+                    </div>
+
+                </div>
+
+
+                <div class="row g-4">
+
+                    <div class="col-xl-4 col-md-6">
+
+                        <div class="service-item text-center h-100">
+
+                            <i class="fas fa-bullseye text-primary fs-2 mb-3"></i>
+
+                            <small class="text-muted d-block">
+                                ACCURACY
+                            </small>
+
+                            <h2 class="mb-2">
+                                {{ global_metrics.accuracy|floatformat:4 }}
+                            </h2>
+
+                            <p class="text-muted mb-0">
+                                Overall classification accuracy.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-xl-4 col-md-6">
+
+                        <div class="service-item text-center h-100">
+
+                            <i class="fas fa-crosshairs text-primary fs-2 mb-3"></i>
+
+                            <small class="text-muted d-block">
+                                PRECISION
+                            </small>
+
+                            <h2 class="mb-2">
+                                {{ global_metrics.precision|floatformat:4 }}
+                            </h2>
+
+                            <p class="text-muted mb-0">
+                                Correctness of abnormal predictions.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-xl-4 col-md-6">
+
+                        <div class="service-item text-center h-100">
+
+                            <i class="fas fa-heartbeat text-primary fs-2 mb-3"></i>
+
+                            <small class="text-muted d-block">
+                                SENSITIVITY
+                            </small>
+
+                            <h2 class="mb-2">
+                                {{ global_metrics.sensitivity|floatformat:4 }}
+                            </h2>
+
+                            <p class="text-muted mb-0">
+                                Ability to detect abnormal ECGs.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-xl-4 col-md-6">
+
+                        <div class="service-item text-center h-100">
+
+                            <i class="fas fa-check-double text-primary fs-2 mb-3"></i>
+
+                            <small class="text-muted d-block">
+                                SPECIFICITY
+                            </small>
+
+                            <h2 class="mb-2">
+                                {{ global_metrics.specificity|floatformat:4 }}
+                            </h2>
+
+                            <p class="text-muted mb-0">
+                                Ability to identify normal ECGs.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-xl-4 col-md-6">
+
+                        <div class="service-item text-center h-100">
+
+                            <i class="fas fa-balance-scale text-primary fs-2 mb-3"></i>
+
+                            <small class="text-muted d-block">
+                                F1 SCORE
+                            </small>
+
+                            <h2 class="mb-2">
+                                {{ global_metrics.f1_score|floatformat:4 }}
+                            </h2>
+
+                            <p class="text-muted mb-0">
+                                Balance between precision and recall.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-xl-4 col-md-6">
+
+                        <div class="service-item text-center h-100">
+
+                            <i class="fas fa-chart-area text-primary fs-2 mb-3"></i>
+
+                            <small class="text-muted d-block">
+                                ROC-AUC
+                            </small>
+
+                            <h2 class="mb-2">
+                                {{ global_metrics.roc_auc|floatformat:4 }}
+                            </h2>
+
+                            <p class="text-muted mb-0">
+                                Classification discrimination performance.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =====================================================
+             CONFUSION MATRIX
+        ====================================================== -->
+
+            <div class="mb-5">
+
+                <div class="d-flex align-items-center mb-4">
+
+                    <div class="icon-box-primary me-3">
+
+                        <i class="fas fa-th text-dark fs-3"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span class="text-primary fw-medium">
+                            MODEL EVALUATION
+                        </span>
+
+                        <h3 class="mb-0">
+                            Global Confusion Matrix
+                        </h3>
+
+                    </div>
+
+                </div>
+
+
+                <div class="row g-4">
+
+                    <div class="col-lg-7">
+
+                        <div class="bg-light rounded p-4 text-center h-100">
+
+                            <img src="{% static 'global/global_confusion_matrix.png' %}" alt="Global Confusion Matrix"
+                                class="img-fluid rounded" style="max-height:450px;">
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-lg-5">
+
+                        <div class="bg-light rounded p-4 h-100">
+
+                            <h5 class="mb-4">
+                                Classification Results
+                            </h5>
+
+
+                            <div class="row g-3">
+
+                                <div class="col-6">
+
+                                    <div class="bg-white rounded p-3 text-center">
+
+                                        <i class="fas fa-check text-success fs-4 mb-2"></i>
+
+                                        <small class="d-block text-muted">
+                                            TRUE POSITIVE
+                                        </small>
+
+                                        <h4 class="mb-0">
+                                            {{ global_metrics.true_positive }}
+                                        </h4>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="col-6">
+
+                                    <div class="bg-white rounded p-3 text-center">
+
+                                        <i class="fas fa-times text-danger fs-4 mb-2"></i>
+
+                                        <small class="d-block text-muted">
+                                            FALSE POSITIVE
+                                        </small>
+
+                                        <h4 class="mb-0">
+                                            {{ global_metrics.false_positive }}
+                                        </h4>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="col-6">
+
+                                    <div class="bg-white rounded p-3 text-center">
+
+                                        <i class="fas fa-exclamation text-warning fs-4 mb-2"></i>
+
+                                        <small class="d-block text-muted">
+                                            FALSE NEGATIVE
+                                        </small>
+
+                                        <h4 class="mb-0">
+                                            {{ global_metrics.false_negative }}
+                                        </h4>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="col-6">
+
+                                    <div class="bg-white rounded p-3 text-center">
+
+                                        <i class="fas fa-check-circle text-success fs-4 mb-2"></i>
+
+                                        <small class="d-block text-muted">
+                                            TRUE NEGATIVE
+                                        </small>
+
+                                        <h4 class="mb-0">
+                                            {{ global_metrics.true_negative }}
+                                        </h4>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =====================================================
+             GLOBAL ROC
+        ====================================================== -->
+
+            <div class="mb-5">
+
+                <div class="d-flex align-items-center mb-4">
+
+                    <div class="icon-box-primary me-3">
+
+                        <i class="fas fa-chart-line text-dark fs-3"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span class="text-primary fw-medium">
+                            MODEL PERFORMANCE
+                        </span>
+
+                        <h3 class="mb-0">
+                            Global ROC Curve
+                        </h3>
+
+                    </div>
+
+                </div>
+
+
+                <div class="bg-light rounded p-4 text-center">
+
+                    <img src="{% static 'global/global_roc_curve.png' %}" alt="Global ROC Curve"
+                        class="img-fluid rounded" style="max-height:500px;">
+
+                </div>
+
+            </div>
+
+
+            <!-- =====================================================
+             CLIENT A
+        ====================================================== -->
+
+            <div class="mb-5">
+
+                <div class="d-flex align-items-center mb-4">
+
+                    <div class="icon-box-primary me-3">
+
+                        <i class="fas fa-hospital-alt text-dark fs-3"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span class="text-primary fw-medium">
+                            CLIENT A
+                        </span>
+
+                        <h3 class="mb-0">
+                            Global Model Evaluation
+                        </h3>
+
+                    </div>
+
+                </div>
+
+
+                <div class="row g-4">
+
+                    <div class="col-lg-6">
+
+                        <div class="bg-light rounded p-4 h-100 text-center">
+
+                            <h5 class="mb-4">
+                                Confusion Matrix
+                            </h5>
+
+                            <img src="{% static 'global/client_A_confusion_matrix.png' %}"
+                                alt="Client A Confusion Matrix" class="img-fluid rounded" style="max-height:400px;">
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-lg-6">
+
+                        <div class="bg-light rounded p-4 h-100 text-center">
+
+                            <h5 class="mb-4">
+                                ROC Curve
+                            </h5>
+
+                            <img src="{% static 'global/client_A_roc_curve.png' %}" alt="Client A ROC Curve"
+                                class="img-fluid rounded" style="max-height:400px;">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                {% if client_a_report %}
+
+                <div class="bg-light rounded p-4 mt-4">
+
+                    <h5 class="mb-4">
+                        Client A Classification Report
+                    </h5>
+
+                    <div class="table-responsive">
+
+                        <table class="table table-hover align-middle mb-0">
+
+                            <thead>
+
+                                <tr>
+
+                                    {% for key in client_a_report.0.keys %}
+
+                                    <th>
+                                        {{ key|title }}
+                                    </th>
+
+                                    {% endfor %}
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                {% for row in client_a_report %}
+
+                                <tr>
+
+                                    {% for value in row.values %}
+
+                                    <td>
+                                        {{ value }}
+                                    </td>
+
+                                    {% endfor %}
+
+                                </tr>
+
+                                {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- =====================================================
+             CLIENT B
+        ====================================================== -->
+
+            <div class="mb-5">
+
+                <div class="d-flex align-items-center mb-4">
+
+                    <div class="icon-box-primary me-3">
+
+                        <i class="fas fa-hospital-alt text-dark fs-3"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span class="text-primary fw-medium">
+                            CLIENT B
+                        </span>
+
+                        <h3 class="mb-0">
+                            Global Model Evaluation
+                        </h3>
+
+                    </div>
+
+                </div>
+
+
+                <div class="row g-4">
+
+                    <div class="col-lg-6">
+
+                        <div class="bg-light rounded p-4 h-100 text-center">
+
+                            <h5 class="mb-4">
+                                Confusion Matrix
+                            </h5>
+
+                            <img src="{% static 'global/client_B_confusion_matrix.png' %}"
+                                alt="Client B Confusion Matrix" class="img-fluid rounded" style="max-height:400px;">
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-lg-6">
+
+                        <div class="bg-light rounded p-4 h-100 text-center">
+
+                            <h5 class="mb-4">
+                                ROC Curve
+                            </h5>
+
+                            <img src="{% static 'global/client_B_roc_curve.png' %}" alt="Client B ROC Curve"
+                                class="img-fluid rounded" style="max-height:400px;">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                {% if client_b_report %}
+
+                <div class="bg-light rounded p-4 mt-4">
+
+                    <h5 class="mb-4">
+                        Client B Classification Report
+                    </h5>
+
+                    <div class="table-responsive">
+
+                        <table class="table table-hover align-middle mb-0">
+
+                            <thead>
+
+                                <tr>
+
+                                    {% for key in client_b_report.0.keys %}
+
+                                    <th>
+                                        {{ key|title }}
+                                    </th>
+
+                                    {% endfor %}
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                {% for row in client_b_report %}
+
+                                <tr>
+
+                                    {% for value in row.values %}
+
+                                    <td>
+                                        {{ value }}
+                                    </td>
+
+                                    {% endfor %}
+
+                                </tr>
+
+                                {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- =====================================================
+             GLOBAL CLASSIFICATION REPORT
+        ====================================================== -->
+
+            <div class="mb-5">
+
+                <div class="d-flex align-items-center mb-4">
+
+                    <div class="icon-box-primary me-3">
+
+                        <i class="fas fa-file-medical-alt text-dark fs-3"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span class="text-primary fw-medium">
+                            FINAL MODEL REPORT
+                        </span>
+
+                        <h3 class="mb-0">
+                            Combined Global Classification Report
+                        </h3>
+
+                    </div>
+
+                </div>
+
+
+                {% if global_classification_report %}
+
+                <div class="bg-light rounded p-4">
+
+                    <div class="table-responsive">
+
+                        <table class="table table-hover align-middle mb-0">
+
+                            <thead>
+
+                                <tr>
+
+                                    {% for key in global_classification_report.0.keys %}
+
+                                    <th>
+                                        {{ key|title }}
+                                    </th>
+
+                                    {% endfor %}
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                {% for row in global_classification_report %}
+
+                                <tr>
+
+                                    {% for value in row.values %}
+
+                                    <td>
+                                        {{ value }}
+                                    </td>
+
+                                    {% endfor %}
+
+                                </tr>
+
+                                {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- =====================================================
+             FEDAVG CONFIGURATION
+        ====================================================== -->
+
+            <div class="mb-5">
+
+                <div class="d-flex align-items-center mb-4">
+
+                    <div class="icon-box-primary me-3">
+
+                        <i class="fas fa-cogs text-dark fs-3"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span class="text-primary fw-medium">
+                            SYSTEM CONFIGURATION
+                        </span>
+
+                        <h3 class="mb-0">
+                            Federated Learning Configuration
+                        </h3>
+
+                    </div>
+
+                </div>
+
+
+                <div class="bg-light rounded p-4">
+
+                    <div class="table-responsive">
+
+                        <table class="table table-hover align-middle mb-0">
+
+                            <tbody>
+
+                                {% for key, value in fedavg_configuration.items %}
+
+                                <tr>
+
+                                    <th style="width:40%;">
+                                        <i class="fas fa-cog text-primary me-2"></i>
+                                        {{ key|title }}
+                                    </th>
+
+                                    <td>
+                                        {{ value }}
+                                    </td>
+
+                                </tr>
+
+                                {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            {% endif %}
+
+
+        </div>
+
+    </div>
+
+    <!-- footer start-->
+    <div class="container-fluid footer position-relative bg-dark text-white-50 py-5 wow fadeIn" data-wow-delay="0.1s">
+        <div class="container">
+            <div class="row g-5 py-5">
+                <div class="col-lg-5 pe-lg-5">
+                    <a href="/" class="navbar-brand">
+                        <h1 class="h1 text-primary mb-3">
+                            ECG<span class="text-white">Fed</span>
+                        </h1>
+                    </a>
+                    <p class="fs-5 mb-4">A privacy-preserving ECG classification platform powered by Deep Learning and
+                        Federated Learning.</p>
+
+                    <p>
+                        <i class="fa fa-heartbeat me-2"></i>
+                        ECG Classification
+                    </p>
+                    <p>
+                        <i class="fa fa-brain me-2"></i>
+                        EfficientNetB0 Deep Learning
+                    </p>
+                    <p>
+                        <i class="fa fa-network-wired me-2"></i>
+                        Federated Averaging
+                    </p>
+
+                    <div class="d-flex mt-4">
+                        <span class="btn btn-lg-square btn-primary me-2">
+                            <i class="fas fa-heartbeat"></i>
+                        </span>
+                        <span class="btn btn-lg-square btn-primary me-2">
+                            <i class="fas fa-shield-alt"></i>
+                        </span>
+                        <span class="btn btn-lg-square btn-primary me-2">
+                            <i class="fas fa-brain"></i>
+                        </span>
+                        <span class="btn btn-lg-square btn-primary">
+                            <i class="fas fa-network-wired"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="col-lg-7 ps-lg-5">
+                    <div class="row g-5">
+                        <div class="col-sm-6">
+                            <h4 class="text-light mb-4">System Access</h4>
+                            <a class="btn btn-link" href="/">Home</a>
+                            <a class="btn btn-link" href="/admin_login/">Admin Login</a>
+                            <a class="btn btn-link" href="/client_a_login/">Client A Login</a>
+                            <a class="btn btn-link" href="/client_b_login/">Client B Login</a>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <h4 class="text-light mb-4">Core Technology</h4>
+                            <span class="btn btn-link">ECG Classification</span>
+                            <span class="btn btn-link">EfficientNetB0</span>
+                            <span class="btn btn-link">Federated Learning</span>
+                            <span class="btn btn-link">FedAvg Aggregation</span>
+                        </div>
+
+                        <div class="col-sm-12">
+                            <div class="bg-primary rounded p-4">
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-shield-alt fa-2x text-white me-3"></i>
+                                    <div>
+                                        <h5 class="text-white mb-1">Privacy-Preserving AI</h5>
+                                        <p class="text-white mb-0">Client training data remains local while model
+                                            knowledge is aggregated through Federated Averaging.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-top border-secondary pt-4">
+                <div class="row">
+                    <div class="col-md-6 text-center text-md-start">
+                        <p class="mb-0">&copy; 2026 Federated ECG Classification System. All Rights Reserved.</p>
+                    </div>
+                    <div class="col-md-6 text-center text-md-end">
+                        <p class="mb-0">Deep Learning &nbsp;|&nbsp; Federated Learning &nbsp;|&nbsp; ECG AI</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="container-fluid copyright bg-dark text-white-50 py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0">&copy; 2026 Federated ECG Classification System. All Rights Reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <p class="mb-0">Powered by Deep Learning &amp; Federated Learning</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square rounded-circle back-to-top"><i
+            class="bi bi-arrow-up"></i></a>
+
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'lib/wow/wow.min.js' %}"></script>
+    <script src="{% static 'lib/easing/easing.min.js' %}"></script>
+    <script src="{% static 'lib/waypoints/waypoints.min.js' %}"></script>
+    <script src="{% static 'lib/counterup/counterup.min.js' %}"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+
+</html>

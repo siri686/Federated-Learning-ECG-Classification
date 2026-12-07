@@ -1,0 +1,20 @@
+{
+    "client": "client_B",
+    "model": "EfficientNetB0",
+    "train_images": 5786,
+    "test_images": 1448,
+    "image_size": 224,
+    "batch_size": 32,
+    "epochs": 3,
+    "learning_rate": 0.0001,
+    "accuracy": 0.8411602209944752,
+    "precision": 1.0,
+    "sensitivity": 0.6823204419889503,
+    "specificity": 1.0,
+    "f1_score": 0.8111658456486043,
+    "roc_auc": 0.9995345074936662,
+    "true_negative": 724,
+    "false_positive": 0,
+    "false_negative": 230,
+    "true_positive": 494
+}

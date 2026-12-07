@@ -1,0 +1,2 @@
+model,clients,client_A_train_images,client_B_train_images,total_train_images,client_A_fedavg_weight,client_B_fedavg_weight,total_test_images,accuracy,precision,sensitivity,specificity,f1_score,roc_auc,true_negative,false_positive,false_negative,true_positive
+Global FedAvg EfficientNetB0,"client_A, client_B",5790,5786,11576,0.5001727712508639,0.49982722874913615,2896,0.850828729281768,1.0,0.7016574585635359,1.0,0.8246753246753247,0.999784900491438,1448,0,432,1016

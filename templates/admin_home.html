@@ -1,0 +1,468 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Federated ECG Classification</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords" content="ECG, ECG Classification, Federated Learning">
+    <meta name="description" content="Federated Learning based ECG Classification System">
+    <link href="{% static 'img/favicon.ico' %}" rel="icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&family=Red+Rose:wght@600;700&display=swap"
+        rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.4/font/bootstrap-icons.css">
+    <link href="{% static 'lib/animate/animate.min.css' %}" rel="stylesheet">
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Spinner Start -->
+    <div id="spinner"
+        class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+        <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;"></div>
+    </div>
+    <!-- Spinner End -->
+
+
+    <div class="container-fluid py-2 d-none d-lg-flex">
+        <div class="container">
+            <div class="d-flex justify-content-between">
+                <div>
+                    <small class="me-3"><i class="fa fa-heartbeat me-2"></i>ECG Classification</small>
+                    <small class="me-3"><i class="fa fa-shield-alt me-2"></i>Privacy-Preserving AI</small>
+                </div>
+                <div>
+                    <small class="me-3"><i class="fa fa-network-wired me-2"></i>Federated Learning</small>
+                    <small><i class="fa fa-brain me-2"></i>EfficientNetB0</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="container-fluid bg-primary text-white pt-4 pb-5 d-none d-lg-flex">
+        <div class="container pb-2">
+            <div class="d-flex align-items-center justify-content-between">
+                <div class="d-flex">
+                    <i class="bi bi-shield-lock fs-2"></i>
+                    <div class="ms-3">
+                        <h5 class="text-white mb-0">Privacy</h5>
+                        <span>Local ECG Data Protection</span>
+                    </div>
+                </div>
+                <a href="/" class="h1 text-white mb-0">
+                    <i class="fas fa-heartbeat me-2"></i>ECG <span class="text-dark">AI</span>
+                </a>
+                <div class="d-flex">
+                    <i class="bi bi-diagram-3 fs-2"></i>
+                    <div class="ms-3">
+                        <h5 class="text-white mb-0">Federated AI</h5>
+                        <span>EfficientNetB0 + FedAvg</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Navbar Start -->
+    <div class="container-fluid sticky-top">
+        <div class="container">
+            <nav class="navbar navbar-expand-lg navbar-light bg-white py-lg-0 px-lg-3">
+                <a href="index.html" class="navbar-brand d-lg-none">
+                    <h1 class="text-primary m-0">Lab<span class="text-dark">sky</span></h1>
+                </a>
+                <button type="button" class="navbar-toggler me-0" data-bs-toggle="collapse"
+                    data-bs-target="#navbarCollapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarCollapse">
+                    <div class="navbar-nav align-items-lg-center gap-lg-2">
+                        <a href="/admin_home/" class="nav-item nav-link active px-3 py-2">
+                            <i class="fas fa-home me-2"></i>Home
+                        </a>
+                        <a href="{% url 'admin_view_dataset' %}" class="nav-item nav-link px-3 py-2">
+                            <i class="fas fa-database me-2"></i>View Dataset
+                        </a>
+                        <a href="{% url 'admin_federated_train' %}" class="nav-item nav-link px-3 py-2">
+                            <i class="fas fa-network-wired me-2"></i>Federated Training
+                        </a>
+                        <a href="/admin_view_feedbacks/" class="nav-item nav-link px-3 py-2">
+                            <i class="fas fa-comments me-2"></i>Feedbacks
+                        </a>
+                        <a href="/logout/" class="nav-item nav-link px-3 py-2">
+                            <i class="fas fa-sign-out-alt me-2"></i>Logout
+                        </a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </div>
+    <!-- Navbar End -->
+
+<div class="container-fluid py-5">
+    <div class="container">
+        <div class="d-flex align-items-center justify-content-between mb-5">
+            <div>
+                <span class="text-primary fw-medium">ECG AI ADMINISTRATION</span>
+                <h1 class="display-6 mb-2">Admin Dashboard</h1>
+                <p class="text-muted mb-0">Manage ECG datasets, federated clients and model training.</p>
+            </div>
+            <div class="d-none d-md-flex align-items-center">
+                <div class="icon-box-primary">
+                    <i class="fas fa-user-shield text-dark fs-3"></i>
+                </div>
+                <div class="ms-3">
+                    <small class="text-muted">System Role</small>
+                    <h5 class="mb-0">Administrator</h5>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 mb-5">
+            <div class="col-xl-3 col-md-6">
+                <div class="service-item h-100">
+                    <div class="d-flex align-items-center mb-4">
+                        <div class="icon-box-primary">
+                            <i class="fas fa-database text-dark fs-3"></i>
+                        </div>
+                        <div class="ms-3">
+                            <small class="text-muted">Dataset</small>
+                            <h5 class="mb-0">ECG Dataset</h5>
+                        </div>
+                    </div>
+                    <p class="text-muted mb-4">View and inspect the ECG datasets distributed across participating clients.</p>
+                    <a href="{% url 'admin_view_dataset' %}" class="btn btn-light px-4">
+                        View Dataset <i class="fas fa-arrow-right ms-2"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6">
+                <div class="service-item h-100">
+                    <div class="d-flex align-items-center mb-4">
+                        <div class="icon-box-primary">
+                            <i class="fas fa-hospital-alt text-dark fs-3"></i>
+                        </div>
+                        <div class="ms-3">
+                            <small class="text-muted">Federated Client</small>
+                            <h5 class="mb-0">Client A</h5>
+                        </div>
+                    </div>
+                    <p class="text-muted mb-4">Client A performs local ECG model training without sharing raw patient data.</p>
+                    <a href="{% url 'client_a_login' %}" class="btn btn-light px-4">
+                        Client A <i class="fas fa-arrow-right ms-2"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6">
+                <div class="service-item h-100">
+                    <div class="d-flex align-items-center mb-4">
+                        <div class="icon-box-primary">
+                            <i class="fas fa-hospital text-dark fs-3"></i>
+                        </div>
+                        <div class="ms-3">
+                            <small class="text-muted">Federated Client</small>
+                            <h5 class="mb-0">Client B</h5>
+                        </div>
+                    </div>
+                    <p class="text-muted mb-4">Client B independently trains its local ECG classification model.</p>
+                    <a href="{% url 'client_b_login' %}" class="btn btn-light px-4">
+                        Client B <i class="fas fa-arrow-right ms-2"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6">
+                <div class="service-item h-100">
+                    <div class="d-flex align-items-center mb-4">
+                        <div class="icon-box-primary">
+                            <i class="fas fa-network-wired text-dark fs-3"></i>
+                        </div>
+                        <div class="ms-3">
+                            <small class="text-muted">Aggregation</small>
+                            <h5 class="mb-0">FedAvg</h5>
+                        </div>
+                    </div>
+                    <p class="text-muted mb-4">Aggregate local client model parameters into a global federated model.</p>
+                    <a href="{% url 'admin_federated_train' %}" class="btn btn-primary px-4">
+                        Start Training <i class="fas fa-play ms-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 mb-5">
+            <div class="col-lg-8">
+                <div class="bg-light rounded p-4 h-100">
+                    <div class="d-flex align-items-center justify-content-between mb-4">
+                        <div>
+                            <span class="text-primary fw-medium">FEDERATED ARCHITECTURE</span>
+                            <h3 class="mb-0">ECG AI Workflow</h3>
+                        </div>
+                        <div class="icon-box-primary">
+                            <i class="fas fa-project-diagram text-dark fs-3"></i>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 align-items-center text-center">
+                        <div class="col-md-3">
+                            <div class="bg-white rounded p-4 h-100 shadow-sm">
+                                <i class="fas fa-database text-primary fs-2 mb-3"></i>
+                                <h6>ECG Dataset</h6>
+                                <small class="text-muted">Local client data</small>
+                            </div>
+                        </div>
+
+                        <div class="col-md-1 d-none d-md-block">
+                            <i class="fas fa-arrow-right text-primary fs-4"></i>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div class="bg-white rounded p-4 h-100 shadow-sm">
+                                <i class="fas fa-brain text-primary fs-2 mb-3"></i>
+                                <h6>EfficientNetB0</h6>
+                                <small class="text-muted">Local training</small>
+                            </div>
+                        </div>
+
+                        <div class="col-md-1 d-none d-md-block">
+                            <i class="fas fa-arrow-right text-primary fs-4"></i>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="bg-primary rounded p-4 h-100 shadow-sm">
+                                <i class="fas fa-network-wired text-white fs-2 mb-3"></i>
+                                <h6 class="text-white">FedAvg</h6>
+                                <small class="text-white">Global model aggregation</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="bg-primary rounded p-4 h-100 text-white">
+                    <div class="d-flex align-items-center mb-4">
+                        <div class="icon-box-light me-3">
+                            <i class="fas fa-shield-alt text-dark fs-3"></i>
+                        </div>
+                        <h4 class="text-white mb-0">Privacy First</h4>
+                    </div>
+
+                    <p class="mb-4">
+                        Client ECG datasets remain at their respective locations.
+                        Federated Learning enables model collaboration without directly
+                        transferring the local training data.
+                    </p>
+
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="fas fa-check-circle me-3"></i>
+                        <span>Local ECG data processing</span>
+                    </div>
+
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="fas fa-check-circle me-3"></i>
+                        <span>Independent client training</span>
+                    </div>
+
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-check-circle me-3"></i>
+                        <span>FedAvg global aggregation</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 mb-5">
+            <div class="col-lg-4">
+                <div class="bg-light rounded p-4 h-100">
+                    <div class="icon-box-primary mb-4">
+                        <i class="fas fa-microscope text-dark fs-3"></i>
+                    </div>
+                    <h4 class="mb-3">ECG Classification</h4>
+                    <p class="text-muted mb-0">
+                        Deep learning based classification of ECG images into
+                        Normal and Abnormal categories.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="bg-light rounded p-4 h-100">
+                    <div class="icon-box-primary mb-4">
+                        <i class="fas fa-brain text-dark fs-3"></i>
+                    </div>
+                    <h4 class="mb-3">EfficientNetB0</h4>
+                    <p class="text-muted mb-0">
+                        Transfer learning based EfficientNetB0 models are trained
+                        independently by participating clients.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="bg-light rounded p-4 h-100">
+                    <div class="icon-box-primary mb-4">
+                        <i class="fas fa-comments text-dark fs-3"></i>
+                    </div>
+                    <h4 class="mb-3">User Feedback</h4>
+                    <p class="text-muted mb-4">
+                        Review and verify feedback submitted by system users.
+                    </p>
+                    <a href="/admin_view_feedbacks/" class="btn btn-light px-4">
+                        View Feedbacks <i class="fas fa-arrow-right ms-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-dark rounded p-4 p-lg-5 text-white">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <span class="text-primary fw-medium">ADMIN CONTROL CENTER</span>
+                    <h2 class="text-white mb-2">Manage the Federated ECG AI System</h2>
+                    <p class="text-white-50 mb-lg-0">
+                        Access datasets, coordinate federated training, monitor participating
+                        clients and review system feedback from one centralized dashboard.
+                    </p>
+                </div>
+                <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+                    <a href="{% url 'admin_federated_train' %}" class="btn btn-primary py-3 px-4 me-2">
+                        <i class="fas fa-network-wired me-2"></i>Federated Training
+                    </a>
+                    <a href="/logout/" class="btn btn-outline-light py-3 px-4">
+                        <i class="fas fa-sign-out-alt me-2"></i>Logout
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- footer start-->
+    <div class="container-fluid footer position-relative bg-dark text-white-50 py-5 wow fadeIn" data-wow-delay="0.1s">
+        <div class="container">
+            <div class="row g-5 py-5">
+                <div class="col-lg-5 pe-lg-5">
+                    <a href="/" class="navbar-brand">
+                        <h1 class="h1 text-primary mb-3">
+                            ECG<span class="text-white">Fed</span>
+                        </h1>
+                    </a>
+                    <p class="fs-5 mb-4">A privacy-preserving ECG classification platform powered by Deep Learning and
+                        Federated Learning.</p>
+
+                    <p>
+                        <i class="fa fa-heartbeat me-2"></i>
+                        ECG Classification
+                    </p>
+                    <p>
+                        <i class="fa fa-brain me-2"></i>
+                        EfficientNetB0 Deep Learning
+                    </p>
+                    <p>
+                        <i class="fa fa-network-wired me-2"></i>
+                        Federated Averaging
+                    </p>
+
+                    <div class="d-flex mt-4">
+                        <span class="btn btn-lg-square btn-primary me-2">
+                            <i class="fas fa-heartbeat"></i>
+                        </span>
+                        <span class="btn btn-lg-square btn-primary me-2">
+                            <i class="fas fa-shield-alt"></i>
+                        </span>
+                        <span class="btn btn-lg-square btn-primary me-2">
+                            <i class="fas fa-brain"></i>
+                        </span>
+                        <span class="btn btn-lg-square btn-primary">
+                            <i class="fas fa-network-wired"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="col-lg-7 ps-lg-5">
+                    <div class="row g-5">
+                        <div class="col-sm-6">
+                            <h4 class="text-light mb-4">System Access</h4>
+                            <a class="btn btn-link" href="/">Home</a>
+                            <a class="btn btn-link" href="/admin_login/">Admin Login</a>
+                            <a class="btn btn-link" href="/client_a_login/">Client A Login</a>
+                            <a class="btn btn-link" href="/client_b_login/">Client B Login</a>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <h4 class="text-light mb-4">Core Technology</h4>
+                            <span class="btn btn-link">ECG Classification</span>
+                            <span class="btn btn-link">EfficientNetB0</span>
+                            <span class="btn btn-link">Federated Learning</span>
+                            <span class="btn btn-link">FedAvg Aggregation</span>
+                        </div>
+
+                        <div class="col-sm-12">
+                            <div class="bg-primary rounded p-4">
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-shield-alt fa-2x text-white me-3"></i>
+                                    <div>
+                                        <h5 class="text-white mb-1">Privacy-Preserving AI</h5>
+                                        <p class="text-white mb-0">Client training data remains local while model
+                                            knowledge is aggregated through Federated Averaging.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-top border-secondary pt-4">
+                <div class="row">
+                    <div class="col-md-6 text-center text-md-start">
+                        <p class="mb-0">&copy; 2026 Federated ECG Classification System. All Rights Reserved.</p>
+                    </div>
+                    <div class="col-md-6 text-center text-md-end">
+                        <p class="mb-0">Deep Learning &nbsp;|&nbsp; Federated Learning &nbsp;|&nbsp; ECG AI</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="container-fluid copyright bg-dark text-white-50 py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0">&copy; 2026 Federated ECG Classification System. All Rights Reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <p class="mb-0">Powered by Deep Learning &amp; Federated Learning</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square rounded-circle back-to-top"><i
+            class="bi bi-arrow-up"></i></a>
+
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'lib/wow/wow.min.js' %}"></script>
+    <script src="{% static 'lib/easing/easing.min.js' %}"></script>
+    <script src="{% static 'lib/waypoints/waypoints.min.js' %}"></script>
+    <script src="{% static 'lib/counterup/counterup.min.js' %}"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+
+</html>

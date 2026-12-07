@@ -1,0 +1,20 @@
+{
+    "model": "Global FedAvg EfficientNetB0",
+    "clients": "client_A, client_B",
+    "client_A_train_images": 5790,
+    "client_B_train_images": 5786,
+    "total_train_images": 11576,
+    "client_A_fedavg_weight": 0.5001727712508639,
+    "client_B_fedavg_weight": 0.49982722874913615,
+    "total_test_images": 2896,
+    "accuracy": 0.850828729281768,
+    "precision": 1.0,
+    "sensitivity": 0.7016574585635359,
+    "specificity": 1.0,
+    "f1_score": 0.8246753246753247,
+    "roc_auc": 0.999784900491438,
+    "true_negative": 1448,
+    "false_positive": 0,
+    "false_negative": 432,
+    "true_positive": 1016
+}
